@@ -25,6 +25,7 @@ button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visi
 .sw{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2px solid transparent}.sw[aria-pressed=true]{border-color:#fff}
 #welcome{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}#welcome[hidden]{display:none}.wbox{max-width:420px;width:100%}.wbox svg{width:64px;height:64px;color:var(--acc)}.wbox h2{font-size:38px;line-height:1.05;margin:12px 0 8px}.wbox p{color:var(--mute);margin:0 0 24px}.wbox label{display:block;font-weight:700;margin:16px 0 8px}.wbox input{width:100%;border-radius:14px}.wsug{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.wsug button{min-height:36px;font-size:15px}.wcol{display:flex;gap:10px;flex-wrap:wrap}.wcol .sw{width:40px;height:40px}
 dialog::backdrop{background:#000b}#inst{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:8px 8px 8px 14px;margin-top:16px}#inst[hidden]{display:none}#inst span{flex:1;font-weight:700}#instGo{background:var(--acc);color:#000;border:0;font-weight:700}#instX{background:none;border:0;padding:0 12px}.steps{padding-left:20px;line-height:1.9;font-size:17px}
+.half+.half{margin-top:14px}.grid{gap:3px}@media(max-width:600px){.grid i{border-radius:4px}.year{padding:16px 14px}}
 .year h2 small{font-size:15px;color:var(--mute);font-weight:500}
 .months{display:grid;grid-template-columns:repeat(53,minmax(0,1fr));gap:2px;color:var(--mute);font-size:13px;height:20px;margin-bottom:4px}
 .months span{white-space:nowrap;overflow:visible}
@@ -73,12 +74,15 @@ if(!S.startYear){const ys=Object.values(S.habits).flatMap(h=>Object.keys(h)).map
 const H=()=>S.habits[S.cur]||(S.habits[S.cur]={});
 function streaks(){const h=H(),t=new Date();let c=0,d=new Date(t);if(!h[key(d)])d.setDate(d.getDate()-1);while(h[key(d)]){c++;d.setDate(d.getDate()-1)}
  const ks=Object.keys(h).sort();let b=0,run=0,prev=null;for(const k of ks){const d=new Date(k+'T12:00');run=prev&&(d-prev)/864e5<1.5?run+1:1;b=Math.max(b,run);prev=d}return[c,b]}
-function yearHTML(y,h,todayK){const first=new Date(y,0,1),off=(first.getDay()+6)%7;let cells='';for(let i=0;i<off;i++)cells+='<i class="pad"></i>';
- let n=0,months='';const end=new Date(y,11,31);let col=-1;
+const narrow=matchMedia('(max-width:600px)');narrow.onchange=()=>render();
+function gridHTML(first,end,h,todayK){const off=(first.getDay()+6)%7,cols=Math.ceil((off+(end-first)/864e5+1)/7);let cells='',months='',col=-1,n=0;for(let i=0;i<off;i++)cells+='<i class="pad"></i>';
  for(let d=new Date(first);d<=end;d.setDate(d.getDate()+1)){const k=key(d),fut=k>todayK;if(h[k])n++;
-  const c=Math.floor((off+(d-first)/864e5+.01)/7);if(d.getDate()===1&&c!==col){col=c;months+=`<span style="grid-column:${c+1}">${MON[d.getMonth()]}</span>`}
+  const c=Math.floor((off+Math.round((d-first)/864e5))/7);if(d.getDate()===1&&c!==col){col=c;months+=`<span style="grid-column:${c+1}">${MON[d.getMonth()]}</span>`}
   cells+=`<i data-k="${k}" class="${h[k]?'on':''}${fut?' fut':''}${k===todayK?' today':''}"></i>`}
- return `<section class="year"><h2>${y}<small>${n} days</small></h2><div class="months">${months}</div><div class="grid" role="grid" aria-label="${y}">${cells}</div></section>`}
+ const gc=`grid-template-columns:repeat(${cols},minmax(0,1fr))`;return[`<div class="months" style="${gc}">${months}</div><div class="grid" style="${gc}">${cells}</div>`,n]}
+function yearHTML(y,h,todayK){const parts=narrow.matches?[[new Date(y,0,1),new Date(y,5,30)],[new Date(y,6,1),new Date(y,11,31)]]:[[new Date(y,0,1),new Date(y,11,31)]];
+ let html='',n=0;for(const[a,b]of parts){const[g,c]=gridHTML(a,b,h,todayK);html+=`<div class="half">${g}</div>`;n+=c}
+ return `<section class="year"><h2>${y}<small>${n} day${n===1?"":"s"}</small></h2>${html}</section>`}
 function render(){setTimeout(tell,0);const col=S.colors[S.cur]||COL[0];document.documentElement.style.setProperty('--acc',col);document.body.style.background=`radial-gradient(120% 60% at 50% 0,color-mix(in srgb,${col} 22%,#0d0d0f),#0d0d0f 60%) fixed`;$('sw').innerHTML=COL.map(c=>`<button class="sw" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c===col}" style="background:${c}"></button>`).join('');document.querySelector('h1 svg').setAttribute('stroke',col);const h=H(),t=new Date(),tk=key(t),y=t.getFullYear();
  $('habit').innerHTML=Object.keys(S.habits).map(n=>`<option${n===S.cur?' selected':''}>${n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}</option>`).join('');
  const min=Math.min(y,S.startYear||y);let out='';for(let i=y;i>=min;i--)out+=yearHTML(i,h,tk);$('years').innerHTML=out;
