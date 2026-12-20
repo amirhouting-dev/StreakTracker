@@ -23,22 +23,42 @@ button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visi
 .year{background:color-mix(in srgb,var(--card) 85%,transparent);border:1px solid var(--line);border-radius:24px;padding:18px;margin-top:16px}
 .year h2{margin:0 0 8px;font-size:32px;line-height:1;display:flex;justify-content:space-between;align-items:baseline}
 .sw{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2px solid transparent}.sw[aria-pressed=true]{border-color:#fff}
-#welcome{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px 20px;overflow:auto}#welcome[hidden]{display:none}
-.wglow{position:fixed;inset:0;background:radial-gradient(60% 45% at 50% 18%,color-mix(in srgb,var(--acc) 35%,transparent),transparent 70%);transition:background .4s;pointer-events:none}
-.wbg{position:fixed;inset:-20px;display:grid;grid-template-columns:repeat(auto-fill,22px);gap:6px;opacity:.35;pointer-events:none;mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent 75%);-webkit-mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent 75%)}
+#splash{position:fixed;inset:0;z-index:50;background:#08080a;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .5s,visibility .5s}#splash.out{opacity:0;visibility:hidden}
+.sp-glow{position:absolute;inset:0;background:radial-gradient(40% 30% at 50% 45%,color-mix(in srgb,var(--acc) 40%,transparent),transparent 70%);opacity:0;animation:fadeIn 1.2s .5s forwards}
+.sp-logo{position:relative;width:132px;height:132px;border-radius:34px;background:linear-gradient(#2a2a30,#121215);box-shadow:0 0 0 1.5px #ffffff1a inset,0 20px 60px #000a;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:26px;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.sp-logo i{border-radius:6px;background:#34343a}.sp-logo i.l{animation:light .35s ease-out both;animation-delay:calc(.45s + var(--d)*.11s)}
+@keyframes light{0%{background:#34343a;transform:scale(.6)}60%{transform:scale(1.25);box-shadow:0 0 18px var(--acc)}100%{background:var(--acc);transform:scale(1);box-shadow:0 0 10px color-mix(in srgb,var(--acc) 60%,transparent)}}
+.sp-name{position:relative;font:800 64px/1 Outfit,sans-serif;letter-spacing:-.03em;display:flex}.sp-name span{display:inline-block;animation:rise .5s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(1.15s + var(--i)*.06s)}
+.sp-tag{position:relative;color:var(--mute);font-size:17px;animation:fadeIn .6s 1.7s both}
+@keyframes rise{from{transform:translateY(40px) scale(.8);opacity:0;filter:blur(6px)}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#welcome{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:calc(env(safe-area-inset-top) + 12px) 20px calc(env(safe-area-inset-bottom) + 24px)}#welcome[hidden]{display:none}
+.wglow{position:fixed;inset:0;background:radial-gradient(70% 45% at 50% 12%,color-mix(in srgb,var(--acc) 38%,transparent),transparent 70%);transition:background .5s;pointer-events:none}
+.wbg{position:fixed;inset:-20px;display:grid;grid-template-columns:repeat(auto-fill,22px);gap:6px;opacity:.3;pointer-events:none;mask-image:radial-gradient(70% 50% at 50% 20%,#000,transparent 75%);-webkit-mask-image:radial-gradient(70% 50% at 50% 20%,#000,transparent 75%)}
 .wbg i{width:22px;height:22px;border-radius:5px;background:#26262b;transition:background .6s}.wbg i.on{background:var(--acc)}
-.wbox{position:relative;max-width:420px;width:100%;text-align:center}
-.logo{width:104px;height:104px;margin:0 auto 18px;filter:drop-shadow(0 12px 32px color-mix(in srgb,var(--acc) 55%,transparent));animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+.wtop{position:relative;display:flex;justify-content:space-between;align-items:center;max-width:440px;margin:0 auto;height:44px}.wnav{width:44px;height:44px;padding:0;font-size:30px;line-height:1;background:none;border:0}
+.wdots{display:flex;gap:6px}.wdots i{width:8px;height:8px;border-radius:99px;background:#ffffff30;transition:all .3s}.wdots i.on{width:26px;background:var(--acc)}
+.wbox{position:relative;max-width:440px;margin:0 auto;text-align:center}
+.ws{animation:slideIn .45s cubic-bezier(.2,.9,.3,1) both}@keyframes slideIn{from{opacity:0;transform:translateX(30px)}}
+.logo{width:96px;height:96px;margin:0 auto;filter:drop-shadow(0 12px 32px color-mix(in srgb,var(--acc) 55%,transparent))}.logo.lg{width:120px;height:120px;margin-top:8px;animation:pop .7s cubic-bezier(.2,1.4,.4,1),float 4s 1s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
 .logo svg{width:100%;height:100%}
-.wbox h2{font-size:52px;line-height:1;margin:0;font-weight:800;letter-spacing:-.02em}
-.tag{color:var(--mute);font-size:17px;margin:10px 0 26px}
-.wcard{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:26px;padding:20px;text-align:left;backdrop-filter:blur(10px)}
-.wcard label{display:block;font-weight:700;margin:0 0 8px}.wcard label+input{margin-bottom:10px}.wcard .wcol{margin-bottom:6px}
-.wcard input{width:100%;border-radius:14px}.wsug{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.wsug button{min-height:36px;font-size:15px;padding:0 14px}
-.wcol{display:flex;gap:10px;flex-wrap:wrap}.wcol{gap:8px}.wcol .sw{width:36px;height:36px;min-height:36px}.wcard .big{margin:14px 0 0}
-.wfoot{margin-top:16px}
+.wname{font:800 clamp(64px,18vw,92px)/.95 Outfit,sans-serif;letter-spacing:-.04em;margin:18px 0 0;background:linear-gradient(180deg,#fff 30%,color-mix(in srgb,var(--acc) 70%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;justify-content:center}
+.wname span{display:inline-block;animation:rise .5s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(.15s + var(--i)*.06s)}
+.wq{font:800 38px/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:16px 0 0}
+.tag{color:var(--mute);font-size:18px;margin:12px 0 22px}
+.wyear{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:3px;padding:14px;border-radius:20px;background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line)}
+.wyear i{aspect-ratio:1;border-radius:3px;background:#2b2b30}.wyear i.on{background:var(--acc);animation:light .3s both}
+.wfeat{list-style:none;padding:0;margin:18px 0 6px;display:grid;gap:8px;text-align:left}.wfeat li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line)}.wfeat li::before{content:"";grid-row:span 2;width:12px;height:12px;border-radius:4px;background:var(--acc);box-shadow:0 0 12px var(--acc)}.wfeat span{color:var(--mute);font-size:14px}
+.big.glow{box-shadow:0 10px 40px color-mix(in srgb,var(--acc) 45%,transparent);font-size:19px;min-height:58px}
+.wpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.wpick button{min-height:84px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:16px;transition:transform .15s,border-color .2s,background .2s}.wpick button span{font-size:28px;line-height:1}
+.wpick button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card));transform:scale(1.03)}
+#wName{width:100%;border-radius:16px;margin-bottom:4px}
+.wprev{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;text-align:left;padding:16px;border-radius:24px;background:var(--card);border:1px solid var(--line);margin-bottom:18px}.wprev .logo{width:64px;height:64px;grid-row:span 1}.wprev b{display:block;font-size:22px}.wprev span{color:var(--mute);font-size:14px}
+.wmini{grid-column:1/-1;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:8px}.wmini i{aspect-ratio:1;border-radius:4px;background:#2b2b30;transition:background .3s}.wmini i.on{background:var(--acc)}
+.wcol.wcl{justify-content:center;gap:8px;flex-wrap:nowrap;margin-bottom:6px}.wcol.wcl .sw{width:40px;height:40px;min-height:40px;flex:none;transition:transform .15s}.wcol.wcl .sw[aria-pressed=true]{transform:scale(1.15)}
+.wfoot{margin-top:14px}
 @keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){.logo{animation:none}.wbg i{transition:none}}
+@media(prefers-reduced-motion:reduce){#splash *,.ws,.logo,.wname span,.wyear i.on{animation:none!important;opacity:1}.wbg i{transition:none}}
 dialog::backdrop{background:#000b}#inst{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:8px 8px 8px 14px;margin-top:16px}#inst[hidden]{display:none}#inst span{flex:1;font-weight:700}#instGo{background:var(--acc);color:#000;border:0;font-weight:700}#instX{background:none;border:0;padding:0 12px}.steps{padding-left:20px;line-height:1.9;font-size:17px}
 .half+.half{margin-top:14px}.grid{gap:3px}@media(max-width:600px){.grid i{border-radius:4px}.year{padding:16px 14px}}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.badge{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--mute)}.badge b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#2b2b30;color:var(--mute)}.badge.got{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 50%,transparent)}.badge.got b{background:var(--acc);color:#000}
@@ -130,14 +150,32 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 <dialog id="remDlg"><h3 style="margin-top:0">Daily reminder</h3><p class="note" style="font-size:16px">Adds a repeating event to your phone's calendar that alerts you every day at this time.</p><input type="time" id="remTime" value="20:00" style="width:100%;border-radius:14px"><div class="row"><a id="remGo" class="btnlink pri" download="streak-reminder.ics">Add to calendar</a><button id="remX">Close</button></div><p class="note">iPhone: tap Add to calendar, then Add All. Android: open the downloaded file with your Calendar app.</p></dialog>
 <canvas id="conf" aria-hidden="true"></canvas><dialog id="cel"><div class="medal" id="celM"></div><h3 id="celT"></h3><p id="celP" class="note" style="font-size:16px"></p><button class="big" id="celOk">Keep going</button></dialog>
 <dialog id="iosDlg"><h3 style="margin-top:0">Install on iPhone</h3><ol class="steps"><li>Open this page in <b>Safari</b></li><li>Tap the <b>Share</b> button <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-4px"><path d="M12 3v13M7 8l5-5 5 5M5 12v8h14v-8"/></svg> at the bottom</li><li>Scroll down, tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b>. Streak is now an app icon.</li></ol><button class="big" id="iosOk">Got it</button></dialog>
-<div id="welcome" hidden><div class="wglow"></div><div class="wbg" id="wBg" aria-hidden="true"></div><div class="wbox">
-<div class="logo" id="wLogo"></div>
-<h2>Streak</h2><p class="tag">Show up every day. Watch your year light up.</p>
-<div class="wcard">
-<label for="wName">What do you want to track?</label><input id="wName" placeholder="e.g. Gym, Reading, Walk" maxlength="30"><div class="wsug" id="wSug"></div>
-<label>Your colour</label><div id="wCol" class="wcol"></div>
-<button class="big" id="wGo">Start my streak</button></div>
-<p class="note wfoot">Free · No account · Your data stays on your phone</p></div></div>
+<div id="splash" aria-hidden="true"><div class="sp-glow"></div><div class="sp-logo" id="spLogo"></div><div class="sp-name" id="spName"></div><div class="sp-tag">Show up. Light up.</div></div>
+<div id="welcome" hidden><div class="wglow"></div><div class="wbg" id="wBg" aria-hidden="true"></div>
+<div class="wtop"><button id="wBack" class="wnav" aria-label="Back" hidden>‹</button><div class="wdots" id="wDots"><i></i><i></i><i></i></div><span class="wnav"></span></div>
+<div class="wbox">
+<section class="ws" data-s="1">
+<div class="logo lg" id="wLogo"></div>
+<h2 class="wname" id="wTitle"></h2>
+<p class="tag">Show up every day.<br>Watch your whole year light up.</p>
+<div class="wyear" id="wYear" aria-hidden="true"></div>
+<ul class="wfeat"><li><b>Streaks &amp; badges</b><span>Celebrate 7, 30, 100, 365 days</span></li><li><b>Friends leaderboard</b><span>Cheer, nudge and compete</span></li><li><b>Stats that motivate</b><span>Best days, months and totals</span></li></ul>
+<button class="big glow" id="wNext1">Get started</button>
+<p class="note wfoot">Free · No account needed · Private by default</p>
+</section>
+<section class="ws" data-s="2" hidden>
+<h2 class="wq">What do you want<br>to build?</h2><p class="tag">Pick one to start. You can add more later.</p>
+<div class="wpick" id="wSug"></div>
+<input id="wName" placeholder="Or type your own…" maxlength="30">
+<button class="big glow" id="wNext2">Next</button>
+</section>
+<section class="ws" data-s="3" hidden>
+<h2 class="wq">Make it yours</h2><p class="tag">Choose a colour for your squares.</p>
+<div class="wprev"><div class="logo" id="wLogo2"></div><div><b id="wPrevName"></b><span id="wPrevSub">Day 1 starts today</span></div><div class="wmini" id="wMini"></div></div>
+<div id="wCol" class="wcol wcl"></div>
+<button class="big glow" id="wGo">Start my streak</button>
+</section>
+</div></div>
 <dialog id="dlg"><h3 style="margin-top:0">Backup</h3><p class="note">Copy this text to keep it, or paste a backup and press Restore.</p><textarea id="ta"></textarea><div class="row"><button id="copy">Copy</button><button id="restore">Restore</button><button id="close">Close</button></div></dialog>
 <script>
 {
@@ -300,18 +338,35 @@ $('io').onclick=()=>{$('ta').value=JSON.stringify(S);$('dlg').showModal()};
 $('close').onclick=()=>$('dlg').close();
 $('copy').onclick=()=>navigator.clipboard?.writeText($('ta').value).catch(()=>{});
 $('restore').onclick=()=>{try{const v=JSON.parse($('ta').value);if(v.habits){S=v;save();render();$('dlg').close()}}catch(e){$('ta').value='That backup could not be read.'}};
-{const W=$('welcome');let wc=COL[0];
+{const W=$('welcome'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let wc=COL[0],wh='',step=1;
+ const letters=(t,el)=>{el.innerHTML=[...t].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')};
+ // splash on every open
+ {const sp=$('splash'),lit=['0,3','1,3','1,2','2,2','2,1','3,1','3,0'];let cells='';for(let y=0;y<4;y++)for(let x=0;x<4;x++){const k=lit.indexOf(x+','+y);cells+=k>=0?`<i class="l" style="--d:${k}"></i>`:'<i></i>'}
+  $('spLogo').innerHTML=cells;letters('Streak',$('spName'));
+  const end=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=end;setTimeout(end,RM?300:2300)}
  const bg=$('wBg');bg.innerHTML='<i></i>'.repeat(900);const cells=[...bg.children];
  const tick=()=>{if(W.hidden)return;for(let k=0;k<6;k++)cells[Math.random()*cells.length|0].classList.toggle('on',Math.random()<.6)};
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(tick,180);for(let k=0;k<260;k++)tick();
- const wdraw=()=>{$('wCol').innerHTML=COL.map(c=>`<button class="sw" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c===wc}" style="background:${c}"></button>`).join('');document.documentElement.style.setProperty('--acc',wc);$('wLogo').innerHTML=logo(wc);setIcon(wc)};
- $('wSug').innerHTML=['Gym','Reading','Walk','Water','Meditate','No sugar'].map(n=>`<button>${n}</button>`).join('');
- $('wSug').onclick=e=>{if(e.target.tagName==='BUTTON')$('wName').value=e.target.textContent};
+ if(!RM)setInterval(tick,180);for(let k=0;k<260;k++)tick();
+ // year preview fills like a growing streak
+ const yr=$('wYear');yr.innerHTML='<i></i>'.repeat(182);const yc=[...yr.children];let yi=0;
+ const fill=()=>{if(W.hidden||step!==1)return;if(yi>=yc.length){yc.forEach(c=>c.classList.remove('on'));yi=0}for(let k=0;k<3;k++,yi++)if(yc[yi]&&Math.random()<.88)yc[yi].classList.add('on')};
+ if(RM)yc.forEach((c,i)=>Math.random()<.85&&c.classList.add('on'));else setInterval(fill,45);
+ const PICK=[['Gym','🏋️'],['Reading','📚'],['Walk','🚶'],['Water','💧'],['Meditate','🧘'],['No sugar','🍬']];
+ const pdraw=()=>{$('wSug').innerHTML=PICK.map(([n,e])=>`<button aria-pressed="${n===wh}" data-n="${n}"><span>${e}</span>${n}</button>`).join('')};
+ const mini=$('wMini');mini.innerHTML='<i></i>'.repeat(28);
+ const wdraw=()=>{$('wCol').innerHTML=COL.map(c=>`<button class="sw" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c===wc}" style="background:${c}"></button>`).join('');document.documentElement.style.setProperty('--acc',wc);$('wLogo').innerHTML=logo(wc);$('wLogo2').innerHTML=logo(wc,'p');setIcon(wc);
+  [...mini.children].forEach((c,i)=>setTimeout(()=>c.classList.toggle('on',i>=7&&(i*7)%5!==0),RM?0:i*18))};
+ const go=n=>{step=n;W.querySelectorAll('.ws').forEach(x=>x.hidden=+x.dataset.s!==n);W.querySelectorAll('.wdots i').forEach((d,i)=>d.classList.toggle('on',i<n));$('wBack').hidden=n===1;W.scrollTo(0,0);
+  if(n===3){const nm=$('wName').value.trim()||wh||'My habit';$('wPrevName').textContent=nm;wdraw()}};
+ letters('Streak',$('wTitle'));pdraw();
+ $('wNext1').onclick=()=>go(2);$('wNext2').onclick=()=>{if(!$('wName').value.trim()&&!wh){$('wName').focus();$('wName').placeholder='Pick one above or type your own';return}go(3)};$('wBack').onclick=()=>go(step-1);
+ $('wSug').onclick=e=>{const b=e.target.closest('button');if(!b)return;wh=b.dataset.n;$('wName').value='';pdraw()};
+ $('wName').oninput=()=>{if($('wName').value.trim()){wh='';pdraw()}};$('wName').onkeydown=e=>{if(e.key==='Enter')$('wNext2').click()};
  $('wCol').onclick=e=>{if(e.target.dataset.c){wc=e.target.dataset.c;wdraw()}};
- $('wGo').onclick=()=>{const n=$('wName').value.trim()||'My habit';S={cur:n,habits:{[n]:{}},colors:{[n]:wc},rem:S.rem,welcomed:true,startYear:new Date().getFullYear()};save();W.hidden=true;render()};
+ $('wGo').onclick=()=>{const n=$('wName').value.trim()||wh||'My habit';S={cur:n,habits:{[n]:{}},colors:{[n]:wc},rem:S.rem,welcomed:true,startYear:new Date().getFullYear()};save();W.hidden=true;render();confetti()};
  if(S.fr)frSoon();
  const fresh=!S.welcomed&&Object.values(S.habits).every(h=>!Object.keys(h).length);
- if(fresh){W.hidden=false;wdraw()}else if(!S.welcomed){S.welcomed=true;save()}}
+ if(fresh){W.hidden=false;go(1);wdraw()}else if(!S.welcomed){S.welcomed=true;save()}}
 {const I=$('inst'),sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let dp=null;
  const hid=()=>{try{return localStorage.getItem('streak-inst-x')}catch(e){}};
  if(!sa&&!hid()&&ios)I.hidden=false;
