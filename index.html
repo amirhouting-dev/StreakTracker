@@ -85,6 +85,13 @@ header .icon{width:46px;height:46px;padding:0;display:grid;place-items:center}
 .rxme{border-color:color-mix(in srgb,var(--acc) 50%,transparent);background:color-mix(in srgb,var(--acc) 12%,var(--card))}.rxl{display:flex;gap:14px;font-size:26px;margin-top:6px}.rxl span{font-weight:800}
 .av{width:44px;height:44px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font:800 18px Outfit,sans-serif;color:#000;flex:none}
 .me-av{display:flex;align-items:center;gap:14px;margin-top:14px}.me-av .av{width:64px;height:64px;font-size:26px}.me-av button{min-height:40px}
+.proof{display:flex;align-items:center;gap:12px;margin:-4px 0 14px;padding:10px 10px 10px 14px;border-radius:18px;background:var(--card);border:1px dashed color-mix(in srgb,var(--acc) 60%,transparent)}.proof>div{flex:1;min-width:0}.proof b{display:block}.proof .note{font-size:14px}.proof img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.gs{display:grid;gap:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 28%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--acc) 45%,transparent)}.gsn{display:flex;align-items:center;gap:14px}.gsn b{font:800 52px/1 Outfit,sans-serif;color:var(--acc)}.gsn span{display:block}.gsl{font-weight:800;font-size:20px}.gsav{display:flex;flex-wrap:wrap;gap:6px}.gsav .av{width:34px;height:34px;font-size:14px;border:2px solid var(--card)}.gsav .av.no{filter:grayscale(1);opacity:.35}
+.phs{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.phs button{flex:none;width:120px;padding:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:block;text-align:left}.phs img{width:120px;height:120px;object-fit:cover;display:block}.phs span{display:block;padding:6px 10px;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phd{padding:12px;max-width:520px}.phd img{width:100%;border-radius:14px;display:block}.phd p{font-weight:700;margin:10px 4px}.phd .big{margin:6px 0 0}
+.recapb{width:100%;margin-top:16px;min-height:52px;font-weight:700;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 25%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+.recap{max-width:400px;text-align:center}.recap h3{font-size:30px;margin:4px 0 0}.recap .rng{color:var(--mute)}.rcbig{font:800 72px/1 Outfit,sans-serif;color:var(--acc);margin:14px 0 0}.rcw{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}.rcw div{display:grid;gap:4px;justify-items:center;font-size:12px;color:var(--mute)}.rcw i{width:34px;height:34px;border-radius:9px;background:var(--off)}.rcw i.on{background:var(--acc);box-shadow:0 0 12px color-mix(in srgb,var(--acc) 60%,transparent)}
+.rcl{display:grid;gap:8px;margin:16px 0 6px;text-align:left}.rcl div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:var(--bg)}.rcl b{color:var(--acc)}
 .lb .ok{color:var(--acc)}.lb .wait{color:var(--mute)}.nudge{margin-top:8px;min-height:36px;font-size:14px;padding:0 12px}
 .pri{background:var(--acc)!important;color:#000!important;border:0!important;font-weight:700}
 .btnlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
@@ -116,12 +123,13 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 <div id="inst" hidden><span>📲 Add Streak to your home screen</span><button id="instGo">Install</button><button id="instX" aria-label="Hide">✕</button></div>
 <section id="tHome" class="tab">
 <button class="big" id="log">Log today</button>
+<div id="proof" class="proof" hidden><img id="pfImg" alt="Your photo for today" hidden><div><b id="pfT">Add photo proof</b><span class="note" id="pfS">Show your group what you did today</span></div><button id="pfBtn">📸 Add</button><input type="file" id="pfIn" accept="image/*" hidden></div>
 <div id="wk" class="wk" hidden><span id="wkT"></span><div class="bar"><div id="wkB"></div></div></div>
 <div class="stats"><div><b id="cur">0</b><span id="curL">Current streak</span></div><div><b id="best">0</b><span id="bestL">Best streak</span></div><div><b id="tot">0</b><span>This year</span></div></div>
 <div id="years"></div>
 <p class="note">Tap any past day to mark or unmark it.</p>
 </section>
-<section id="tStats" class="tab" hidden><div id="st"></div><h3 class="sh">Badges</h3><div class="badges" id="badges"></div></section>
+<section id="tStats" class="tab" hidden><button id="recapBtn" class="recapb">🗓️ Your weekly recap</button><div id="st"></div><h3 class="sh">Badges</h3><div class="badges" id="badges"></div></section>
 <section id="tFr" class="tab" hidden>
 <div id="frOff" class="card" hidden><h3 class="sh">Friends</h3><p class="note">The friends leaderboard isn't switched on yet.</p></div>
 <div id="frJoin" class="card" hidden><h3 class="sh">Compete with friends</h3><p class="note">Start a group or join one with a code. Only your nickname, habit name and streak are shared.</p>
@@ -130,7 +138,9 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 <button class="big" id="frGo">Join leaderboard</button><p class="note" id="frErr"></p></div>
 <div id="frIn" hidden>
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><span class="note">Group code</span><div id="frCodeT" style="font:800 28px Outfit,sans-serif;letter-spacing:.04em"></div></div><button id="frInv" class="pri">Invite friends</button></div><div class="me-av"><span id="myAv"></span><div><button id="avBtn">Add profile photo</button><input type="file" id="avIn" accept="image/*" hidden><p class="note" id="avMsg" style="margin:6px 0 0"></p></div></div><p class="note">Sharing your <b id="frHab"></b> streak. Switch habits at the top to share another.</p></div>
+<div class="card gs" id="gsCard" hidden><div class="gsn"><b id="gsN">0</b><div><span class="gsl">Group streak</span><span class="note" id="gsT"></span></div></div><div class="gsav" id="gsAv"></div></div>
 <div class="card rxme" id="rxMe" hidden></div>
+<div id="phWrap" hidden><h3 class="sh">Today's check-ins</h3><div class="phs" id="phs"></div></div>
 <h3 class="sh" style="display:flex;justify-content:space-between;align-items:center">Leaderboard <button id="frRef" class="icon" aria-label="Refresh" style="width:44px;padding:0">↻</button></h3>
 <p class="note" id="frSum" style="margin:-4px 0 10px"></p><ol class="lb" id="lb"></ol>
 <button id="frLeave" class="danger" style="margin-top:16px">Leave group</button></div>
@@ -151,6 +161,8 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 <dialog id="addDlg"><h3 style="margin-top:0">New habit</h3><input id="newName" placeholder="e.g. Reading" maxlength="30" style="width:100%;border-radius:14px"><div class="row"><button id="add" class="pri">Add habit</button><button id="addX">Cancel</button></div></dialog>
 <nav class="tabs" id="tabs"><a href="#" data-t="tHome" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Today</a><a href="#stats" data-t="tStats"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Stats</a><a href="#friends" data-t="tFr"><span class="tdot" id="rxDot" hidden></span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg>Friends</a><a href="#settings-page" data-t="tSet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</a></nav>
 <div id="tip"></div>
+<dialog id="phDlg" class="phd"><img id="phBig" alt=""><p id="phCap"></p><button id="phX" class="big">Close</button></dialog>
+<dialog id="recap" class="recap"><div id="rcBody"></div><div class="row"><button id="rcShare" class="pri">Share my streak</button><button id="rcX">Nice!</button></div></dialog>
 <dialog id="amt"><h3 style="margin-top:0" id="amtT">How much today?</h3><div style="display:flex;gap:8px;align-items:center"><input id="amtV" type="number" inputmode="decimal" min="0" step="any" style="flex:1;border-radius:14px"><span id="amtU" class="note" style="font-size:16px"></span></div><div class="row"><button id="amtSave" class="pri">Save</button><button id="amtDel">Remove day</button><button id="amtX">Cancel</button></div></dialog>
 <dialog id="shareDlg"><h3 style="margin-top:0">Share my streak</h3><img id="shareImg" alt="Your streak card" style="width:100%;border-radius:14px"><div class="row"><button id="shareGo" class="pri">Share</button><a id="shareDl" download="my-streak.png" class="btnlink">Save image</a><button id="shareX">Close</button></div></dialog>
 <dialog id="remDlg"><h3 style="margin-top:0">Daily reminder</h3><p class="note" style="font-size:16px">Adds a repeating event to your phone's calendar that alerts you every day at this time.</p><input type="time" id="remTime" value="20:00" style="width:100%;border-radius:14px"><div class="row"><a id="remGo" class="btnlink pri" download="streak-reminder.ics">Add to calendar</a><button id="remX">Close</button></div><p class="note">iPhone: tap Add to calendar, then Add All. Android: open the downloaded file with your Calendar app.</p></dialog>
@@ -232,6 +244,7 @@ function render(){MAXV=Math.max(0,...Object.values(H()).map(Number).filter(n=>n>
  const W=goal()<7,u=W?'week':'day';$('curL').textContent=W?'Week streak':'Current streak';$('bestL').textContent=W?'Best weeks':'Best streak';$('wk').hidden=!W;if(W){const n=weekCount(monday(t)),g=goal();$('wkT').textContent=n>=g?`Week goal done ✓ ${n} days (goal ${g})`:`This week: ${n} of ${g} days`;$('wkB').style.width=Math.min(100,n/g*100)+'%'}
  $('goal').value=goal();$('amtOn').checked=amtOn();$('unit').value=S.amt?.[S.cur]?.unit||'';$('unit').disabled=!amtOn();
  const[c,b]=streaks();badges();$('cur').textContent=c;$('best').textContent=b;$('tot').textContent=Object.keys(h).filter(k=>k.startsWith(y+'')).length;
+ $('proof').hidden=!(S.fr&&frOn()&&h[tk]);if(S.proof?.day===tk){$('pfImg').src=S.proof.url;$('pfImg').hidden=false;$('pfT').textContent='Photo proof added';$('pfS').textContent='Your group can see it on Friends';$('pfBtn').textContent='Change'}else{$('pfImg').hidden=true;$('pfT').textContent='Add photo proof';$('pfS').textContent='Show your group what you did today';$('pfBtn').textContent='📸 Add'}
  const done=!!h[tk],un=S.amt?.[S.cur]?.unit||'';$('log').textContent=done?(amtOn()?`✓ Today: ${h[tk]} ${un} — tap to edit`:'✓ Done today — tap to undo'):'Log today';$('log').classList.toggle('done',done)}
 const RN=window.ReactNativeWebView;S.rem=S.rem||{on:false,at:'20:00'};
 function tell(){if(!RN)return;const tk=key(new Date());RN.postMessage(JSON.stringify({type:'state',name:S.cur,color:S.colors[S.cur]||COL[0],days:Object.keys(H()).sort().slice(-400)}));RN.postMessage(JSON.stringify({type:'reminder',on:S.rem.on,at:S.rem.at,doneToday:Object.values(S.habits).some(h=>h[tk])}))}
@@ -284,19 +297,35 @@ function frShow(){$('frOff').hidden=frOn();$('frJoin').hidden=!frOn()||!!S.fr;$(
 const AVOK=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
 function av(r,cls='av'){const c=/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:'#30d158';return AVOK.test(r.avatar||'')?`<img class="${cls}" src="${r.avatar}" alt="">`:`<span class="${cls}" style="background:${c}">${esc((r.nickname||'?').trim()[0]?.toUpperCase()||'?')}</span>`}
 function myAv(){if(!S.fr)return;$('myAv').innerHTML=av({avatar:S.fr.avatar,nickname:S.fr.nick,color:S.colors[S.cur]});$('avBtn').textContent=S.fr.avatar?'Change photo':'Add profile photo'}
+async function shrink(f,px,max){const bm=await createImageBitmap(f);const sz=Math.min(bm.width,bm.height),c=document.createElement('canvas');c.width=c.height=px;c.getContext('2d').drawImage(bm,(bm.width-sz)/2,(bm.height-sz)/2,sz,sz,0,0,px,px);let q=.82,u=c.toDataURL('image/jpeg',q);while(u.length>max&&q>.3){q-=.08;u=c.toDataURL('image/jpeg',q)}return u}
+$('pfBtn').onclick=()=>$('pfIn').click();
+$('pfIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!S.fr)return;const tk=key(new Date());$('pfS').textContent='Uploading…';
+ try{const u=await shrink(f,560,85000);await rpc('set_checkin_photo',{p_id:S.fr.id,p_secret:S.fr.secret,p_day:tk,p_photo:u});S.proof={day:tk,url:u};save();render();feel('on')}catch(x){$('pfS').textContent='Could not upload. Try again.'}};
 $('avBtn').onclick=()=>$('avIn').click();
 $('avIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('avMsg').textContent='Uploading…';
  try{const bm=await createImageBitmap(f);const sz=Math.min(bm.width,bm.height),c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(bm,(bm.width-sz)/2,(bm.height-sz)/2,sz,sz,0,0,160,160);
   let q=.82,u=c.toDataURL('image/jpeg',q);while(u.length>38000&&q>.3){q-=.1;u=c.toDataURL('image/jpeg',q)}
   await rpc('set_avatar',{p_id:S.fr.id,p_secret:S.fr.secret,p_avatar:u});S.fr.avatar=u;save();myAv();$('avMsg').textContent='Looking good!';frLoad()}
  catch(x){$('avMsg').textContent='Could not upload that photo. Try another one.'}};
+let GS=null;
+async function groupLoad(rows){if(!S.fr)return;const tk=key(new Date()),f=new Date();f.setDate(f.getDate()-130);
+ try{const ds=await rpc('get_group_days',{p_group:S.fr.group,p_from:key(f)})||[];const M={};for(const x of ds){(M[x.entry_id]??={j:x.joined_at,d:new Set()});if(x.day)M[x.entry_id].d.add(x.day)}
+  const ids=Object.keys(M);const all=k=>{const req=ids.filter(i=>!M[i].j||M[i].j<=k);return req.length>0&&req.every(i=>M[i].d.has(k))};
+  const d=new Date();if(!all(tk))d.setDate(d.getDate()-1);let n=0;while(n<130&&all(key(d))){n++;d.setDate(d.getDate()-1)}
+  const done=ids.filter(i=>M[i].d.has(tk)).length;GS={n,done,total:ids.length};
+  $('gsN').textContent=n;$('gsT').textContent=(n===1?'day':'days')+` everyone showed up · today ${done} of ${ids.length}`;
+  const byId=Object.fromEntries((rows||[]).map(r=>[r.id,r]));$('gsAv').innerHTML=ids.map(i=>{const h=av(byId[i]||{nickname:'?'});return M[i].d.has(tk)?h:h.replace('class="av"','class="av no"')}).join('');$('gsCard').hidden=ids.length<2}catch(e){$('gsCard').hidden=true}
+ try{const ph=(await rpc('get_photos',{p_group:S.fr.group,p_day:tk})||[]).filter(x=>AVOK.test(x.photo||''));PHS=ph;$('phWrap').hidden=!ph.length;
+  $('phs').innerHTML=ph.map((x,i)=>`<button data-i="${i}"><img src="${x.photo}" alt="${esc(x.nickname)}'s check-in"><span>${esc(x.nickname)}</span></button>`).join('')}catch(e){$('phWrap').hidden=true}}
+let PHS=[];$('phs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=PHS[+b.dataset.i];$('phBig').src=x.photo;$('phCap').textContent=x.nickname+' · today';$('phDlg').showModal()};$('phX').onclick=()=>$('phDlg').close();
 async function frLoad(){myAv();if(!S.fr)return;try{const rows=await rpc('get_board',{p_group:S.fr.group})||[];let RX=null;try{RX={};for(const x of await rpc('get_reactions',{p_group:S.fr.group,p_day:key(new Date()),p_me:S.fr.id})||[])(RX[x.entry_id]??={})[x.emoji]=x}catch(e){RX=null}if(RX)rxMine(RX);
  const tk=key(new Date()),hasDay=rows.some(r=>'last_day' in r);frRows=rows;
  const done=rows.filter(r=>r.last_day===tk).length;$('frSum').textContent=hasDay&&rows.length?`${done} of ${rows.length} logged today`:'';
- $('lb').innerHTML=rows.length?rows.map((r,i)=>{const me=r.id===S.fr.id,d=r.last_day===tk;return `<li class="${me?'me':''}"><span class="rk">${i+1}</span>${av(r)}<div style="min-width:0"><div class="nm">${esc(r.nickname)}${me?' (you)':''}</div><div class="hb"><i style="background:${/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:'#30d158'}"></i>${esc(r.habit||'')}${hasDay?` · <span class="${d?'ok':'wait'}">${d?'✅ Done today':'⏳ Not yet today'}</span>`:''}</div>${RX?`<div class="rx">${['🔥','💪','👏'].map(em=>{const x=RX[r.id]?.[em],n=x?.n||0;return me?(n?`<span class="rb">${em} ${n}</span>`:''):`<button class="rb${x?.mine?' on':''}" data-to="${r.id}" data-e="${em}" aria-pressed="${!!x?.mine}" aria-label="React ${em}">${em}${n?' '+n:''}</button>`}).join('')}${hasDay&&!d&&!me?`<button class="nudge" data-i="${i}">👋 Nudge</button>`:''}</div>`:(hasDay&&!d&&!me?`<button class="nudge" data-i="${i}">👋 Nudge</button>`:'')}</div><div class="sk"><b>${+r.streak||0}</b><span>${r.weekly?(r.streak==1?'week':'weeks'):(r.streak==1?'day':'days')}</span></div></li>`}).join(''):'<li><span></span><span class="note">No one here yet.</span></li>'}catch(e){$('lb').innerHTML='<li><span></span><span class="note">Could not load the leaderboard. Check your connection.</span></li>'}}
+ groupLoad(rows);$('lb').innerHTML=rows.length?rows.map((r,i)=>{const me=r.id===S.fr.id,d=r.last_day===tk;return `<li class="${me?'me':''}"><span class="rk">${i+1}</span>${av(r)}<div style="min-width:0"><div class="nm">${esc(r.nickname)}${me?' (you)':''}</div><div class="hb"><i style="background:${/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:'#30d158'}"></i>${esc(r.habit||'')}${hasDay?` · <span class="${d?'ok':'wait'}">${d?'✅ Done today':'⏳ Not yet today'}</span>`:''}</div>${RX?`<div class="rx">${['🔥','💪','👏'].map(em=>{const x=RX[r.id]?.[em],n=x?.n||0;return me?(n?`<span class="rb">${em} ${n}</span>`:''):`<button class="rb${x?.mine?' on':''}" data-to="${r.id}" data-e="${em}" aria-pressed="${!!x?.mine}" aria-label="React ${em}">${em}${n?' '+n:''}</button>`}).join('')}${hasDay&&!d&&!me?`<button class="nudge" data-i="${i}">👋 Nudge</button>`:''}</div>`:(hasDay&&!d&&!me?`<button class="nudge" data-i="${i}">👋 Nudge</button>`:'')}</div><div class="sk"><b>${+r.streak||0}</b><span>${r.weekly?(r.streak==1?'week':'weeks'):(r.streak==1?'day':'days')}</span></div></li>`}).join(''):'<li><span></span><span class="note">No one here yet.</span></li>'}catch(e){$('lb').innerHTML='<li><span></span><span class="note">Could not load the leaderboard. Check your connection.</span></li>'}}
 let frT=null;
 async function frPush(){if(!S.fr||!frOn())return;const[c,b]=streaks(),base={p_id:S.fr.id,p_secret:S.fr.secret,p_nick:S.fr.nick,p_habit:S.cur,p_color:S.colors[S.cur]||COL[0],p_streak:c,p_best:b,p_weekly:goal()<7},last=Object.keys(H()).sort().pop()||null;
- try{await rpc('update_board2',{...base,p_last_day:last})}catch(e){try{await rpc('update_board',base)}catch(e2){}}}
+ try{await rpc('update_board2',{...base,p_last_day:last})}catch(e){try{await rpc('update_board',base)}catch(e2){}}
+ const from=new Date();from.setDate(from.getDate()-59);const fk=key(from);try{await rpc('sync_days',{p_id:S.fr.id,p_secret:S.fr.secret,p_from:fk,p_days:Object.keys(H()).filter(k=>k>=fk&&H()[k])})}catch(e){}}
 const frSoon=()=>{clearTimeout(frT);frT=setTimeout(()=>frPush().then(()=>{if(!$('tFr').hidden)frLoad()}),800)};
 $('frGo').onclick=async()=>{const nick=$('frNick').value.trim();let code=$('frCode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');$('frErr').textContent='';
  if(!nick){$('frErr').textContent='Pick a nickname first.';$('frNick').focus();return}
@@ -332,6 +361,20 @@ function renderStats(){const h=H(),ks=Object.keys(h).sort(),t=new Date(),y=t.get
  out+=`<h3 class="sh">Days per month in ${y}</h3><div class="bars">${MON.map((n,i)=>`<div class="br"><span>${n}</span><div><i style="width:${mo[i]/mmax*100}%"></i></div><b>${mo[i]}</b></div>`).join('')}</div>`;
  if(am){const a30=last30.map(k=>+h[k]||0),amax=Math.max(1,...a30);out+=`<h3 class="sh">${un||'Amount'} per day, last 30 days</h3><div class="bars"><div class="cols">${a30.map((v,i)=>`<i class="${v?'':'z'}" style="height:${v/amax*100}%" title="${last30[i]}: ${v} ${un}"></i>`).join('')}</div><div class="colx"><span>30 days ago</span><span>Today</span></div></div>`}
  $('st').innerHTML=out}
+function recapHTML(){const t=new Date(),m=monday(t);m.setDate(m.getDate()-7);const pm=new Date(m);pm.setDate(pm.getDate()-7);const h=H();
+ const days=[...Array(7)].map((_,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);return key(d)}),n=days.filter(k=>h[k]).length,pn=weekCount(pm),diff=n-pn;
+ const end=new Date(m);end.setDate(m.getDate()+6);const fmt=d=>d.getDate()+' '+MON[d.getMonth()];const[c,b]=streaks(),W=goal()<7,g=goal();
+ let rows=`<div><span>Current streak</span><b>${c} ${W?(c===1?'week':'weeks'):(c===1?'day':'days')}</b></div><div><span>Best ever</span><b>${b}</b></div>`;
+ if(W)rows+=`<div><span>Weekly goal (${g} days)</span><b>${n>=g?'Hit ✓':'Missed'}</b></div>`;
+ if(frRows.length){const top=[...frRows].sort((a,b)=>b.streak-a.streak)[0];rows+=`<div><span>Top streaker in your group</span><b>${esc(top.nickname)} · ${top.streak}</b></div>`}
+ if(GS&&GS.total>1)rows+=`<div><span>Group streak</span><b>${GS.n} ${GS.n===1?'day':'days'}</b></div>`;
+ return `<h3>Your week</h3><div class="rng">${esc(S.cur)} · ${fmt(m)} – ${fmt(end)}</div><div class="rcbig">${n}<span style="font-size:28px;color:var(--mute)"> / 7</span></div><div>${n===7?'Perfect week! 🔥':n>=5?'Strong week 💪':n>=1?'Every day counts':'A fresh start this week'}</div>
+ <div class="rcw">${days.map((k,i)=>`<div><i class="${h[k]?'on':''}"></i>${['M','T','W','T','F','S','S'][i]}</div>`).join('')}</div><div class="note">${diff>0?`+${diff} vs the week before`:diff<0?`${diff} vs the week before`:'Same as the week before'}</div><div class="rcl">${rows}</div>`}
+function openRecap(){$('rcBody').innerHTML=recapHTML();$('recap').showModal()}
+$('recapBtn').onclick=openRecap;$('rcShare').onclick=()=>{$('recap').close();$('share').click()};
+$('recap').addEventListener('close',()=>{const m=monday(new Date());S.recapSeen=key(m);save()});
+$('rcX').onclick=()=>$('recap').close();
+setTimeout(()=>{if(!S.welcomed||!$('welcome').hidden)return;const m=key(monday(new Date()));if(S.recapSeen===m)return;const had=Object.values(S.habits).some(h=>Object.keys(h).some(k=>k<m));if(!had){S.recapSeen=m;save();return}openRecap()},2600);
 $('celOk').onclick=()=>$('cel').close();
 let amtK=null;
 function toggle(k){if(amtOn()){amtK=k;const h=H(),d=new Date(k+'T12:00');$('amtT').textContent=(k===key(new Date())?'How much today?':'How much on '+d.toDateString()+'?');$('amtV').value=h[k]&&h[k]!==1?h[k]:'';$('amtU').textContent=S.amt[S.cur].unit||'';$('amtDel').hidden=!h[k];$('amt').showModal();$('amtV').focus();return}setDay(k,H()[k]?0:1)}
