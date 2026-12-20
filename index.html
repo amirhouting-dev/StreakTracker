@@ -85,6 +85,22 @@ header .icon{width:46px;height:46px;padding:0;display:grid;place-items:center}
 .rxme{border-color:color-mix(in srgb,var(--acc) 50%,transparent);background:color-mix(in srgb,var(--acc) 12%,var(--card))}.rxl{display:flex;gap:14px;font-size:26px;margin-top:6px}.rxl span{font-weight:800}
 .av{width:44px;height:44px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font:800 18px Outfit,sans-serif;color:#000;flex:none}
 .me-av{display:flex;align-items:center;gap:14px;margin-top:14px}.me-av .av{width:64px;height:64px;font-size:26px}.me-av button{min-height:40px}
+.hero{position:relative;overflow:hidden;margin:4px 0 0;padding:18px 18px 16px;border-radius:28px;background:radial-gradient(120% 90% at 15% 0%,color-mix(in srgb,var(--acc) 38%,transparent),transparent 60%),radial-gradient(90% 80% at 100% 100%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),var(--card);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 20px 50px -20px color-mix(in srgb,var(--acc) 55%,transparent)}
+.hero>*{position:relative}.htop{display:flex;align-items:center;gap:14px}.hero .palb{width:112px;height:122px}
+.hnum{display:flex;flex-direction:column;min-width:0}.hnum b{font:800 clamp(64px,22vw,96px)/.9 Outfit,sans-serif;letter-spacing:-.04em;background:linear-gradient(180deg,#fff 10%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}.hnum b.pop{animation:pop .6s cubic-bezier(.3,1.7,.5,1)}@keyframes pop{40%{transform:scale(1.25)}}
+.hnum>span{font-weight:700;font-size:18px;color:var(--fg,#fff);opacity:.85}.hnum .frzc{align-self:flex-start;white-space:nowrap}
+.hero .bub{margin-top:14px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px)}.hero .bub:before{left:44px;top:-7px;transform:rotate(135deg);background:inherit}
+.emb{position:absolute!important;inset:0;pointer-events:none}.emb i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:var(--acc);opacity:0;filter:blur(.5px);animation:ember 6s linear infinite}.emb i:nth-child(1){left:12%;animation-delay:0s}.emb i:nth-child(2){left:28%;animation-delay:1.7s;width:4px;height:4px}.emb i:nth-child(3){left:47%;animation-delay:3.1s}.emb i:nth-child(4){left:66%;animation-delay:.9s;width:4px;height:4px}.emb i:nth-child(5){left:82%;animation-delay:2.4s}.emb i:nth-child(6){left:92%;animation-delay:4.2s;width:3px;height:3px}
+@keyframes ember{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-260px) translateX(14px);opacity:0}}
+.wstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}.wstrip div{display:grid;justify-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--mute)}.wstrip i{display:grid;place-items:center;width:100%;max-width:40px;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--bg) 70%,transparent);border:2px solid var(--line);font-style:normal;font-size:16px;color:#000}
+.wstrip .on i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 14px color-mix(in srgb,var(--acc) 55%,transparent)}.wstrip .fz i{background:#64d2ff;border-color:#64d2ff}.wstrip .ms i{color:var(--mute);opacity:.6}.wstrip .td i{border-color:var(--acc);border-style:dashed;animation:pulse 1.8s ease-in-out infinite}.wstrip .td.on i{border-style:solid;animation:none}.wstrip .td{color:var(--acc)}.wstrip .fu i{opacity:.35}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent)}}
+#log{position:relative;overflow:hidden;min-height:64px;font-size:20px;border-radius:22px;margin:14px 0 6px;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 65%,#fff));box-shadow:0 12px 30px -10px color-mix(in srgb,var(--acc) 80%,transparent);transition:transform .15s}#log:active{transform:scale(.97)}
+#log:not(.done):after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff70,transparent);animation:shine 2.8s ease-in-out infinite}@keyframes shine{60%,100%{left:130%}}
+#log.done{background:var(--card);box-shadow:none;font-size:17px}.left{text-align:center;color:var(--mute);font-weight:700;font-size:15px;margin:0 0 10px}.left.urgent{color:#ff9f0a}
+.stats i{font-style:normal;font-size:18px;display:block;margin-bottom:2px}
+.nextm{margin:10px 0 4px;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.nmt{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:8px}.nmt b{color:var(--acc)}.nmb{height:10px;border-radius:9px;background:var(--off);overflow:hidden}.nmb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 60%,transparent),var(--acc));transition:width .8s cubic-bezier(.3,1.3,.5,1)}
+@media (prefers-reduced-motion:reduce){.emb,#log:after{display:none}.wstrip .td i{animation:none}}
 .pal{display:flex;align-items:center;gap:12px;margin:0 0 14px}.palb{flex:none;width:84px;height:92px;padding:0;border:0;background:none;min-height:0;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}.palb svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--acc) 45%,transparent))}
 .palb.jump{animation:jump .7s cubic-bezier(.3,1.6,.5,1)}.palb.worried{animation:shake 3s ease-in-out infinite}.palb.sleepy{animation:bob 4.5s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-5px) scale(.97,1.03)}}@keyframes jump{0%{transform:scale(1,1)}30%{transform:translateY(-22px) scale(.9,1.12) rotate(-6deg)}60%{transform:translateY(0) scale(1.12,.88)}100%{transform:scale(1,1)}}@keyframes shake{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-7deg)}88%{transform:rotate(7deg)}92%{transform:rotate(-5deg)}96%{transform:rotate(4deg)}}
@@ -132,13 +148,17 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 <nav class="chips" id="chips" aria-label="Habits"></nav><select id="habit" aria-label="Habit" hidden></select>
 <div id="inst" hidden><span>📲 Add Streak to your home screen</span><button id="instGo">Install</button><button id="instX" aria-label="Hide">✕</button></div>
 <section id="tHome" class="tab">
-<div class="pal" id="pal"><button class="palb" id="palB" aria-label="Sparky, your streak buddy. Tap for a pep talk"></button><div class="bub" role="status"><b id="palN">Sparky</b><span id="palT"></span><span class="frzc" id="frzC" hidden></span></div></div>
-<button class="big" id="log">Log today</button>
+<div class="hero" id="hero"><div class="emb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="htop"><button class="palb" id="palB" aria-label="Sparky, your streak buddy. Tap for a pep talk"></button><div class="hnum"><b id="cur">0</b><span id="curL">day streak</span><span class="frzc" id="frzC" hidden></span></div></div>
+<div class="bub" role="status"><b id="palN">Sparky</b><span id="palT"></span></div>
+<div class="wstrip" id="wstrip" aria-label="This week"></div></div>
+<button class="big" id="log">Log today</button><div class="left" id="left" hidden></div>
 <div id="proof" class="proof" hidden><img id="pfImg" alt="Your photo for today" hidden><div><b id="pfT">Add photo proof</b><span class="note" id="pfS">Show your group what you did today</span></div><button id="pfBtn">📸 Add</button><input type="file" id="pfIn" accept="image/*" hidden></div>
 <div id="wk" class="wk" hidden><span id="wkT"></span><div class="bar"><div id="wkB"></div></div></div>
-<div class="stats"><div><b id="cur">0</b><span id="curL">Current streak</span></div><div><b id="best">0</b><span id="bestL">Best streak</span></div><div><b id="tot">0</b><span>This year</span></div></div>
+<div class="stats"><div><i>🏆</i><b id="best">0</b><span id="bestL">Best streak</span></div><div><i>📅</i><b id="tot">0</b><span>This year</span></div><div><i>🧊</i><b id="frzN">0</b><span>Freezes</span></div></div>
+<div class="nextm" id="nextM"><div class="nmt"><span id="nmT"></span><b id="nmN"></b></div><div class="nmb"><i id="nmB"></i></div></div>
 <div id="years"></div>
-<p class="note">Tap any past day to mark or unmark it.</p>
+<p class="note">Only today can be logged. Missed days are gone for good, unless a 🧊 freeze saves them.</p>
 </section>
 <section id="tStats" class="tab" hidden><button id="recapBtn" class="recapb">🗓️ Your weekly recap</button><button id="histBtn" class="recapb">📜 History</button><div id="st"></div><h3 class="sh">Badges</h3><div class="badges" id="badges"></div></section>
 <section id="tFr" class="tab" hidden>
@@ -259,7 +279,7 @@ function render(){MAXV=Math.max(0,...Object.values(H()).map(Number).filter(n=>n>
  $('chips').innerHTML=Object.keys(S.habits).map(n=>`<button data-h="${n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}" aria-pressed="${n===S.cur}"><i style="background:${S.colors[n]||COL[0]}"></i>${n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}</button>`).join('')+'<button id="chipAdd" aria-label="Add habit">＋ Add</button>';$('setT').textContent=S.cur;if(document.activeElement!==$('hName'))$('hName').value=S.cur;renderStats();
  $('habit').innerHTML=Object.keys(S.habits).map(n=>`<option${n===S.cur?' selected':''}>${n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}</option>`).join('');
  const min=Math.min(y,S.startYear||y);let out='';for(let i=y;i>=min;i--)out+=yearHTML(i,h,tk);$('years').innerHTML=out;
- const W=goal()<7,u=W?'week':'day';$('curL').textContent=W?'Week streak':'Current streak';$('bestL').textContent=W?'Best weeks':'Best streak';$('wk').hidden=!W;if(W){const n=weekCount(monday(t)),g=goal();$('wkT').textContent=n>=g?`Week goal done ✓ ${n} days (goal ${g})`:`This week: ${n} of ${g} days`;$('wkB').style.width=Math.min(100,n/g*100)+'%'}
+ const W=goal()<7,u=W?'week':'day';$('curL').textContent=W?'week streak':'day streak';$('bestL').textContent=W?'Best weeks':'Best streak';$('wk').hidden=!W;if(W){const n=weekCount(monday(t)),g=goal();$('wkT').textContent=n>=g?`Week goal done ✓ ${n} days (goal ${g})`:`This week: ${n} of ${g} days`;$('wkB').style.width=Math.min(100,n/g*100)+'%'}
  $('goal').value=goal();$('amtOn').checked=amtOn();$('unit').value=S.amt?.[S.cur]?.unit||'';$('unit').disabled=!amtOn();
  const[c,b]=streaks();badges();palUpdate();$('cur').textContent=c;$('best').textContent=b;$('tot').textContent=Object.keys(h).filter(k=>k.startsWith(y+'')).length;
  $('proof').hidden=!(S.fr&&frOn()&&h[tk]);if(S.proof?.day===tk){$('pfImg').src=S.proof.url;$('pfImg').hidden=false;$('pfT').textContent='Photo proof added';$('pfS').textContent='Your group can see it on Friends';$('pfBtn').textContent='Change'}else{$('pfImg').hidden=true;$('pfT').textContent='Add photo proof';$('pfS').textContent='Show your group what you did today';$('pfBtn').textContent='📸 Add'}
@@ -429,7 +449,13 @@ function sparky(m){const eye=m==='sleepy'?'<path d="M32 50q5 4 10 0M58 50q5 4 10
  const zz=m==='sleepy'?'<text x="80" y="22" font-size="16" font-weight="800" fill="var(--mute)">z</text><text x="90" y="10" font-size="12" font-weight="800" fill="var(--mute)">z</text>':'',drop=m==='worried'?'<path d="M78 34q4 7 0 9q-4-2 0-9z" fill="#64d2ff"/>':'';
  return `<svg viewBox="0 0 100 104" aria-hidden="true"><g class="flk"><path d="M50 3C60 27 88 38 88 68a38 36 0 0 1-76 0c0-17 9-28 18-34 0 11 5 17 11 19C41 36 44 18 50 3z" fill="var(--acc)"/><path d="M50 40c6 12 22 18 22 33a22 20 0 0 1-44 0c0-9 5-14 9-17 1 6 4 9 7 10-1-9 2-18 6-26z" fill="#fff" opacity=".22"/></g><ellipse cx="27" cy="63" rx="6" ry="3.5" fill="#ff6b8a" opacity=".45"/><ellipse cx="73" cy="63" rx="6" ry="3.5" fill="#ff6b8a" opacity=".45"/>${brow}${eye}${mouth}${zz}${drop}</svg>`}
 const PEP=["Small steps every day beat big steps once in a while.","You don't need to be perfect. You need to show up.","Future you is already proud of this.","One day or day one. You decide. 🔥","Consistency is a superpower, and you've got it.","Done is better than perfect. Go get it!","Hard days count double in my book.","Streaks are built one tap at a time."];
-function palUpdate(jump){const h=H(),tk=key(new Date()),hr=new Date().getHours(),[c]=streaks(),W=goal()<7,u=W?(c===1?'week':'weeks'):(c===1?'day':'days'),f=S.frz?.[S.cur]?.n||0;let m='ok',t;
+function heroUpdate(){const h=H(),F=FZ(),t=new Date(),tk=key(t),m=monday(t),[c]=streaks(),W=goal()<7;
+ $('wstrip').innerHTML=[...Array(7)].map((_,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);const k=key(d),fu=k>tk,cl=h[k]?'on':F[k]?'fz':fu?'fu':k===tk?'':'ms';return `<div class="${cl}${k===tk?' td':''}"><i>${h[k]?'✓':F[k]?'🧊':!fu&&k!==tk?'·':''}</i>${'MTWTFSS'[i]}</div>`}).join('');
+ $('frzN').textContent=S.frz?.[S.cur]?.n||0;
+ const L=$('left');if(!h[tk]&&!W){const e=new Date(t);e.setHours(24,0,0,0);const mins=Math.max(0,Math.round((e-t)/6e4)),hh=Math.floor(mins/60),mm=mins%60;L.hidden=false;L.className='left'+(hh<4&&c>0?' urgent':'');L.textContent=c>0?`⏳ ${hh}h ${mm}m left to keep your ${c}-day streak`:`⏳ ${hh}h ${mm}m left to start your streak today`}else L.hidden=true;
+ const MSx=(W?MW:MS).map(x=>x[0]),nx=MSx.find(n=>n>c);if(nx){const pv=[0,...MSx].filter(n=>n<=c).pop();$('nextM').hidden=false;$('nmT').textContent=`Next badge: ${nx} ${W?'weeks':'days'}`;$('nmN').textContent=`${nx-c} to go`;$('nmB').style.width=Math.max(4,Math.round((c-pv)/(nx-pv)*100))+'%'}else $('nextM').hidden=true}
+setInterval(()=>{if(!document.hidden&&!$('tHome').hidden)heroUpdate()},60000);
+function palUpdate(jump){heroUpdate();const h=H(),tk=key(new Date()),hr=new Date().getHours(),[c]=streaks(),W=goal()<7,u=W?(c===1?'week':'weeks'):(c===1?'day':'days'),f=S.frz?.[S.cur]?.n||0;let m='ok',t;
  const note=(S.palNote||'').split(':');if(note[0]==='freeze'&&note[2]===tk&&!h[tk]){m='worried';t=`Phew! I used ${note[1]==='1'?'a streak freeze':note[1]+' streak freezes'} 🧊 to save your ${c}-day streak. Don't make me do that again!`}
  else if(h[tk]){m=c>=7?'party':'happy';t=c>1?`${c} ${u} in a row! You're on fire. See you tomorrow 🔥`:`Day one done! I'm so proud of you. Come back tomorrow!`}
  else if(W){const n=weekCount(monday(new Date()));t=n>=goal()?`Week goal done ✅ Bonus days still make me happy.`:`${n} of ${goal()} days this week. Let's add one today!`;m=hr>=20&&goal()-n>=7-((new Date().getDay()+6)%7)?'worried':'ok'}
@@ -437,8 +463,8 @@ function palUpdate(jump){const h=H(),tk=key(new Date()),hr=new Date().getHours()
  else if(c>0){t=`Let's make it ${c+1} ${c+1===1?'day':'days'} today 💪`}
  else if(hr>=22){m='sleepy';t=`It's late… but there's still time to start a streak tonight.`}
  else{t=Object.keys(h).length?`Every streak starts with day 1. Today's a great day for it!`:`Hi, I'm Sparky! Log today and let's start a streak together.`}
- $('palB').innerHTML=sparky(m);$('palB').className='palb '+m;$('palT').textContent=t;const fc=$('frzC');fc.hidden=W||!f;fc.textContent='🧊 '+f+' streak '+(f===1?'freeze':'freezes')+' saved up';
- if(jump){const b=$('palB');b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump')}}
+ $('palB').innerHTML=sparky(m);$('palB').className='palb '+m;$('palT').textContent=t;const fc=$('frzC');fc.hidden=W||!f;fc.textContent='🧊 '+f+' '+(f===1?'freeze':'freezes')+' ready';
+ if(jump){const n=$('cur');n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');const b=$('palB');b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump')}}
 $('palB').onclick=()=>{$('palB').innerHTML=sparky('party');$('palT').textContent=PEP[Math.floor(Math.random()*PEP.length)];const b=$('palB');b.className='palb party';void b.offsetWidth;b.classList.add('jump');feel('on')};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){applyFreeze();render()}});
 async function histOpen(){const h=H(),F=FZ(),t=new Date(),L=[];for(let i=0;i<30;i++){const d=new Date(t);d.setDate(t.getDate()-i);const k=key(d);if(d.getFullYear()<(S.startYear||0))break;L.push([k,d])}
