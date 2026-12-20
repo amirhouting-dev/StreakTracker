@@ -60,7 +60,7 @@ button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visi
 @keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){#splash *,.ws,.logo,.wname span,.wyear i.on{animation:none!important;opacity:1}.wbg i{transition:none}}
 dialog::backdrop{background:#000b}#inst{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:8px 8px 8px 14px;margin-top:16px}#inst[hidden]{display:none}#inst span{flex:1;font-weight:700}#instGo{background:var(--acc);color:#000;border:0;font-weight:700}#instX{background:none;border:0;padding:0 12px}.steps{padding-left:20px;line-height:1.9;font-size:17px}
-.half+.half{margin-top:14px}.grid{gap:3px}@media(max-width:600px){.grid i{border-radius:4px}.year{padding:16px 14px}}
+.half+.half{margin-top:14px}.grid{gap:3px}@media(max-width:600px){.grid{gap:1px}.grid i{border-radius:1px}.year{padding:14px 10px!important}.year .mon,.year .ml,.year [class*=mon] span{font-size:10px}.year{padding:16px 14px}}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.badge{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--mute)}.badge b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#2b2b30;color:var(--mute)}.badge.got{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 50%,transparent)}.badge.got b{background:var(--acc);color:#000}
 #conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 #cel{text-align:center;max-width:360px}.medal{width:120px;height:120px;margin:8px auto 4px;border-radius:50%;display:grid;place-items:center;font:800 44px Outfit,sans-serif;color:#000;background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),var(--acc);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 25%,transparent),0 16px 50px color-mix(in srgb,var(--acc) 60%,transparent);animation:pop .7s cubic-bezier(.2,1.4,.4,1)}#cel h3{font-size:30px;margin:14px 0 4px}
@@ -261,7 +261,7 @@ function gridHTML(first,end,h,todayK){const off=(first.getDay()+6)%7,cols=Math.c
   const c=Math.floor((off+Math.round((d-first)/864e5))/7);if(d.getDate()===1&&c!==col){col=c;months+=`<span style="grid-column:${c+1}">${MON[d.getMonth()]}</span>`}
   cells+=`<i data-k="${k}"${h[k]&&amtOn()&&MAXV?` style="--o:${[30,55,78,100][Math.min(3,Math.ceil(h[k]/MAXV*4)-1)]}%"`:''} class="${h[k]?'on':FZ()[k]?'frz':''}${fut?' fut':''}${k===todayK?' today':''}"></i>`}
  const gc=`grid-template-columns:repeat(${cols},minmax(0,1fr))`;return[`<div class="months" style="${gc}">${months}</div><div class="grid" style="${gc}">${cells}</div>`,n]}
-function yearHTML(y,h,todayK){const parts=narrow.matches?[[new Date(y,0,1),new Date(y,5,30)],[new Date(y,6,1),new Date(y,11,31)]]:[[new Date(y,0,1),new Date(y,11,31)]];
+function yearHTML(y,h,todayK){const parts=[[new Date(y,0,1),new Date(y,11,31)]];
  let html='',n=0;for(const[a,b]of parts){const[g,c]=gridHTML(a,b,h,todayK);html+=`<div class="half">${g}</div>`;n+=c}
  return `<section class="year"><h2>${y}<small>${n} day${n===1?"":"s"}</small></h2>${html}</section>`}
 const logo=(c,u='')=>{const lit=[[0,3],[1,3],[1,2],[2,2],[2,1],[3,1],[3,0]].map(String);let r='';for(let x=0;x<4;x++)for(let y=0;y<4;y++){const on=lit.includes(x+','+y);r+=`<rect x="${22+x*15}" y="${22+y*15}" width="11" height="11" rx="3" fill="${on?c:'#34343a'}"/>`}
