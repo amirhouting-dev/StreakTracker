@@ -47,6 +47,18 @@ dialog::backdrop{background:#000b}#inst{display:flex;align-items:center;gap:8px;
 .grid i.just{animation:pulse .5s}@keyframes pulse{50%{transform:scale(1.6)}}
 @media(prefers-reduced-motion:reduce){.medal,.grid i.just{animation:none}}
 [hidden]{display:none!important}.wk{margin-bottom:12px}
+main{padding-bottom:calc(env(safe-area-inset-bottom) + 100px)!important}
+header .icon{width:46px;height:46px;padding:0;display:grid;place-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:2px 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;display:flex;align-items:center;gap:8px}.chips button i{width:10px;height:10px;border-radius:50%}.chips button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;gap:4px;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.tabs a{flex:0 1 140px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border-radius:14px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:700}.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.tabs a[aria-current]{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:16px}.card label{display:block;margin:14px 0 6px}.card select,.card input:not([type=checkbox]){width:100%;border-radius:14px}.card .chk{display:flex;gap:10px;align-items:center}.card .chk input{width:22px;height:22px;accent-color:var(--acc)}.card>button{margin-top:16px;width:100%}.card .note{margin:4px 0 0}
+.sh{font-size:22px;margin:22px 0 10px}.card .sh{margin:0 0 4px}
+.danger{color:#ff6b6b!important}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.kpis div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}.kpis b{display:block;font-size:28px;line-height:1.1;color:var(--acc)}.kpis span{color:var(--mute);font-size:14px}
+.bars{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px}.br{display:grid;grid-template-columns:3em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}.br>div{height:14px;border-radius:99px;background:var(--off);overflow:hidden}.br>div i{display:block;height:100%;background:var(--acc);border-radius:99px}.br b{text-align:right;font-weight:600}.br.top span{color:var(--ink);font-weight:700}
+.cols{display:flex;align-items:flex-end;gap:3px;height:120px}.cols i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px}.cols i.z{background:var(--off)}.colx{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px}
 .pri{background:var(--acc)!important;color:#000!important;border:0!important;font-weight:700}
 .btnlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
 .row>button#share,.row>button#remind{flex:1 1 160px}
@@ -71,24 +83,31 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 <main>
 <header>
 <h1><span id="hLogo" style="width:38px;height:38px;display:inline-block"></span>Streak</h1>
-<div style="display:flex;gap:8px;align-items:center"><select id="habit" aria-label="Habit"></select><div id="sw" role="group" aria-label="Habit colour" style="display:flex;gap:6px"></div></div>
+<button id="share" class="icon" aria-label="Share my streak"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 12v8h14v-8"/></svg></button>
 </header>
+<nav class="chips" id="chips" aria-label="Habits"></nav><select id="habit" aria-label="Habit" hidden></select>
 <div id="inst" hidden><span>📲 Add Streak to your home screen</span><button id="instGo">Install</button><button id="instX" aria-label="Hide">✕</button></div>
+<section id="tHome" class="tab">
 <button class="big" id="log">Log today</button>
 <div id="wk" class="wk" hidden><span id="wkT"></span><div class="bar"><div id="wkB"></div></div></div>
 <div class="stats"><div><b id="cur">0</b><span id="curL">Current streak</span></div><div><b id="best">0</b><span id="bestL">Best streak</span></div><div><b id="tot">0</b><span>This year</span></div></div>
-<div class="row" id="remRow" hidden><label style="display:flex;align-items:center;gap:10px;flex:1 1 220px"><input type="checkbox" id="remOn" style="width:22px;min-height:22px"> Daily reminder at</label><input type="time" id="remAt" value="20:00" aria-label="Reminder time" style="flex:0 1 140px"></div>
-<div class="badges" id="badges"></div>
 <div id="years"></div>
-<div class="row"><button id="share" class="pri">Share my streak</button><button id="remind">Daily reminder</button></div>
-<details class="set"><summary>Habit settings</summary>
+<p class="note">Tap any past day to mark or unmark it.</p>
+</section>
+<section id="tStats" class="tab" hidden><div id="st"></div><h3 class="sh">Badges</h3><div class="badges" id="badges"></div></section>
+<section id="tSet" class="tab" hidden>
+<div class="card"><h3 class="sh" id="setT">Habit</h3>
+<label>Colour</label><div id="sw" role="group" aria-label="Habit colour" class="wcol"></div>
 <label for="goal">Goal</label><select id="goal"><option value="7">Every day</option><option value="6">6 days a week</option><option value="5">5 days a week</option><option value="4">4 days a week</option><option value="3">3 days a week</option><option value="2">2 days a week</option><option value="1">1 day a week</option></select>
 <label class="chk"><input type="checkbox" id="amtOn"> Log an amount each day (brighter squares = bigger days)</label>
 <label for="unit">Unit</label><input id="unit" placeholder="minutes, sets, km, pages" maxlength="12">
-</details>
-<div class="row"><input id="newName" placeholder="New habit, e.g. Reading" aria-label="New habit name"><button id="add">Add habit</button><button id="del">Delete habit</button><button id="io">Backup</button><button id="reset">Reset all</button></div>
-<p class="note">Tap any past day to mark or unmark it. Saved on this device. Use Backup to copy it to another one.</p>
+<button id="del" class="danger">Delete this habit</button></div>
+<div class="card"><h3 class="sh">Reminder</h3><p class="note">Get a daily alert at your chosen time.</p><button id="remind">Set daily reminder</button><div class="row" id="remRow" hidden><label style="display:flex;align-items:center;gap:10px;flex:1 1 220px"><input type="checkbox" id="remOn" style="width:22px;min-height:22px"> Daily reminder at</label><input type="time" id="remAt" value="20:00" aria-label="Reminder time" style="flex:0 1 140px"></div></div>
+<div class="card"><h3 class="sh">Your data</h3><p class="note">Saved on this device only. Use Backup to move it to another phone.</p><div class="row"><button id="io">Backup / restore</button><button id="reset" class="danger">Reset all</button></div></div>
+</section>
 </main>
+<dialog id="addDlg"><h3 style="margin-top:0">New habit</h3><input id="newName" placeholder="e.g. Reading" maxlength="30" style="width:100%;border-radius:14px"><div class="row"><button id="add" class="pri">Add habit</button><button id="addX">Cancel</button></div></dialog>
+<nav class="tabs" id="tabs"><a href="#" data-t="tHome" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Today</a><a href="#stats" data-t="tStats"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Stats</a><a href="#settings-page" data-t="tSet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</a></nav>
 <div id="tip"></div>
 <dialog id="amt"><h3 style="margin-top:0" id="amtT">How much today?</h3><div style="display:flex;gap:8px;align-items:center"><input id="amtV" type="number" inputmode="decimal" min="0" step="any" style="flex:1;border-radius:14px"><span id="amtU" class="note" style="font-size:16px"></span></div><div class="row"><button id="amtSave" class="pri">Save</button><button id="amtDel">Remove day</button><button id="amtX">Cancel</button></div></dialog>
 <dialog id="shareDlg"><h3 style="margin-top:0">Share my streak</h3><img id="shareImg" alt="Your streak card" style="width:100%;border-radius:14px"><div class="row"><button id="shareGo" class="pri">Share</button><a id="shareDl" download="my-streak.png" class="btnlink">Save image</a><button id="shareX">Close</button></div></dialog>
@@ -139,6 +158,7 @@ const logo=(c,u='')=>{const lit=[[0,3],[1,3],[1,2],[2,2],[2,1],[3,1],[3,0]].map(
   return `<svg viewBox="0 0 104 104"><defs><linearGradient id="lg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#121215"/></linearGradient></defs><rect width="104" height="104" rx="26" fill="url(#lg${u})"/><rect x=".75" y=".75" width="102.5" height="102.5" rx="25.25" fill="none" stroke="#ffffff1a" stroke-width="1.5"/>${r}</svg>`};
 let MAXV=0;
 function render(){MAXV=Math.max(0,...Object.values(H()).map(Number).filter(n=>n>0&&n!==true));setTimeout(tell,0);const col=S.colors[S.cur]||COL[0];document.documentElement.style.setProperty('--acc',col);document.body.style.background=`radial-gradient(120% 60% at 50% 0,color-mix(in srgb,${col} 22%,#0d0d0f),#0d0d0f 60%) fixed`;$('sw').innerHTML=COL.map(c=>`<button class="sw" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c===col}" style="background:${c}"></button>`).join('');$('hLogo').innerHTML=logo(col,'h');const h=H(),t=new Date(),tk=key(t),y=t.getFullYear();
+ $('chips').innerHTML=Object.keys(S.habits).map(n=>`<button data-h="${n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}" aria-pressed="${n===S.cur}"><i style="background:${S.colors[n]||COL[0]}"></i>${n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}</button>`).join('')+'<button id="chipAdd" aria-label="Add habit">＋ Add</button>';$('setT').textContent=S.cur;renderStats();
  $('habit').innerHTML=Object.keys(S.habits).map(n=>`<option${n===S.cur?' selected':''}>${n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}</option>`).join('');
  const min=Math.min(y,S.startYear||y);let out='';for(let i=y;i>=min;i--)out+=yearHTML(i,h,tk);$('years').innerHTML=out;
  const W=goal()<7,u=W?'week':'day';$('curL').textContent=W?'Week streak':'Current streak';$('bestL').textContent=W?'Best weeks':'Best streak';$('wk').hidden=!W;if(W){const n=weekCount(monday(t)),g=goal();$('wkT').textContent=n>=g?`Week goal done ✓ ${n} days (goal ${g})`:`This week: ${n} of ${g} days`;$('wkB').style.width=Math.min(100,n/g*100)+'%'}
@@ -178,6 +198,22 @@ function ics(){const [hh,mm]=($('remTime').value||'20:00').split(':'),t=new Date
  const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Streak//EN','BEGIN:VEVENT','UID:streak-'+Date.now()+'@streak',`DTSTAMP:${st}`,`DTSTART:${d}T${hh}${mm}00`,'DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:Log your streak 🔥','DESCRIPTION:Open Streak and log today: '+location.href.split('#')[0],'URL:'+location.href.split('#')[0],'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Log your streak','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  $('remGo').href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}))}
 $('remind').onclick=()=>{if(RN){$('remRow').scrollIntoView({behavior:'smooth'});return}ics();$('remDlg').showModal()};$('remTime').onchange=ics;$('remX').onclick=()=>$('remDlg').close();
+function tab(){const id={'#stats':'tStats','#settings-page':'tSet'}[location.hash]||'tHome';for(const t of ['tHome','tStats','tSet'])$(t).hidden=t!==id;document.querySelectorAll('#tabs a').forEach(a=>a.dataset.t===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',tab);$('tabs').onclick=e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();history.replaceState(null,'',location.pathname);tab()}};tab();
+function renderStats(){const h=H(),ks=Object.keys(h).sort(),t=new Date(),y=t.getFullYear(),tk=key(t),am=amtOn(),un=S.amt?.[S.cur]?.unit||'';
+ const since=new Date(S.startYear||y,0,1);const first=ks[0]?new Date(ks[0]+'T12:00'):t;const st=first<since?first:since;
+ const last30=[...Array(30)].map((_,i)=>{const d=new Date(t);d.setDate(t.getDate()-29+i);return key(d)});const done30=last30.filter(k=>h[k]).length;
+ const mon=`${y}-${pad(t.getMonth()+1)}`,thisM=ks.filter(k=>k.startsWith(mon)).length;
+ const vals=ks.map(k=>+h[k]).filter(v=>v>0);const sum=vals.reduce((a,b)=>a+b,0),fmt=n=>Math.round(n*10)/10;
+ const k4=[[ks.length,'Total days'],[thisM,'This month'],[Math.round(done30/30*100)+'%','Last 30 days'],[streaks()[1],goal()<7?'Best week streak':'Best streak']];
+ if(am&&vals.length)k4.push([fmt(sum)+' '+un,'Total '+(un||'amount')],[fmt(sum/vals.length)+' '+un,'Average per day']);
+ const wd=[0,0,0,0,0,0,0],WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];for(const k of ks)wd[(new Date(k+'T12:00').getDay()+6)%7]++;const wmax=Math.max(1,...wd),wtop=wd.indexOf(Math.max(...wd));
+ const mo=MON.map((_,i)=>ks.filter(k=>k.startsWith(`${y}-${pad(i+1)}`)).length),mmax=Math.max(1,...mo);
+ let out=`<div class="kpis">${k4.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>`;
+ out+=`<h3 class="sh">${ks.length?'Best day: '+['Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays','Sundays'][wtop]:'Days of the week'}</h3><div class="bars">${WD.map((n,i)=>`<div class="br${i===wtop&&ks.length?' top':''}"><span>${n}</span><div><i style="width:${wd[i]/wmax*100}%"></i></div><b>${wd[i]}</b></div>`).join('')}</div>`;
+ out+=`<h3 class="sh">Days per month in ${y}</h3><div class="bars">${MON.map((n,i)=>`<div class="br"><span>${n}</span><div><i style="width:${mo[i]/mmax*100}%"></i></div><b>${mo[i]}</b></div>`).join('')}</div>`;
+ if(am){const a30=last30.map(k=>+h[k]||0),amax=Math.max(1,...a30);out+=`<h3 class="sh">${un||'Amount'} per day, last 30 days</h3><div class="bars"><div class="cols">${a30.map((v,i)=>`<i class="${v?'':'z'}" style="height:${v/amax*100}%" title="${last30[i]}: ${v} ${un}"></i>`).join('')}</div><div class="colx"><span>30 days ago</span><span>Today</span></div></div>`}
+ $('st').innerHTML=out}
 $('celOk').onclick=()=>$('cel').close();
 let amtK=null;
 function toggle(k){if(amtOn()){amtK=k;const h=H(),d=new Date(k+'T12:00');$('amtT').textContent=(k===key(new Date())?'How much today?':'How much on '+d.toDateString()+'?');$('amtV').value=h[k]&&h[k]!==1?h[k]:'';$('amtU').textContent=S.amt[S.cur].unit||'';$('amtDel').hidden=!h[k];$('amt').showModal();$('amtV').focus();return}setDay(k,H()[k]?0:1)}
@@ -196,8 +232,10 @@ $('years').onmousemove=e=>{const k=e.target.dataset?.k,tp=$('tip');if(!k){tp.sty
 $('years').onmouseleave=()=>$('tip').style.display='none';
 $('sw').onclick=e=>{const c=e.target.dataset?.c;if(c){S.colors[S.cur]=c;save();render()}};
 $('habit').onchange=e=>{S.cur=e.target.value;save();render()};
-$('add').onclick=()=>{const n=$('newName').value.trim();if(!n)return;S.habits[n]=S.habits[n]||{};if(!S.colors[n])S.colors[n]=COL[Object.keys(S.habits).length%COL.length];S.cur=n;$('newName').value='';save();render()};
-$('del').onclick=function(){if(Object.keys(S.habits).length<2)return;if(this.dataset.c){delete S.habits[S.cur];S.cur=Object.keys(S.habits)[0];delete this.dataset.c;this.textContent='Delete habit';save();render()}else{this.dataset.c=1;this.textContent='Tap again to delete'}};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='chipAdd'){$('newName').value='';$('addDlg').showModal();$('newName').focus();return}S.cur=b.dataset.h;save();render()};
+$('addX').onclick=()=>$('addDlg').close();$('newName').onkeydown=e=>{if(e.key==='Enter')$('add').click()};
+$('add').onclick=()=>{$('addDlg').close();const n=$('newName').value.trim();if(!n)return;S.habits[n]=S.habits[n]||{};if(!S.colors[n])S.colors[n]=COL[Object.keys(S.habits).length%COL.length];S.cur=n;$('newName').value='';save();render()};
+$('del').onclick=function(){if(Object.keys(S.habits).length<2)return;if(this.dataset.c){delete S.habits[S.cur];S.cur=Object.keys(S.habits)[0];delete this.dataset.c;this.textContent='Delete this habit';save();render()}else{this.dataset.c=1;this.textContent='Tap again to delete'}};
 $('reset').onclick=function(){if(this.dataset.c){S={cur:'My habit',habits:{'My habit':{}},colors:{},rem:S.rem,startYear:S.startYear};save();location.reload()}else{this.dataset.c=1;this.textContent='Tap again to erase everything'}};
 $('io').onclick=()=>{$('ta').value=JSON.stringify(S);$('dlg').showModal()};
 $('close').onclick=()=>$('dlg').close();
