@@ -60,6 +60,7 @@ header .icon{width:46px;height:46px;padding:0;display:grid;place-items:center}
 .bars{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px}.br{display:grid;grid-template-columns:3em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}.br>div{height:14px;border-radius:99px;background:var(--off);overflow:hidden}.br>div i{display:block;height:100%;background:var(--acc);border-radius:99px}.br b{text-align:right;font-weight:600}.br.top span{color:var(--ink);font-weight:700}
 .cols{display:flex;align-items:flex-end;gap:3px;height:120px}.cols i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px}.cols i.z{background:var(--off)}.colx{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px}
 .lb{list-style:none;padding:0;margin:0;display:grid;gap:8px}.lb li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}.lb .rk{font:800 20px Outfit,sans-serif;color:var(--mute);text-align:center}.lb li:nth-child(1) .rk{color:#ffd60a}.lb li:nth-child(2) .rk{color:#d0d0d8}.lb li:nth-child(3) .rk{color:#e0954a}.lb .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb .hb{color:var(--mute);font-size:14px;display:flex;align-items:center;gap:6px}.lb .hb i{width:9px;height:9px;border-radius:50%;flex:none}.lb .sk{text-align:right}.lb .sk b{font:800 26px Outfit,sans-serif;display:block;line-height:1}.lb .sk span{color:var(--mute);font-size:13px}.lb li.me{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.lb .ok{color:var(--acc)}.lb .wait{color:var(--mute)}.nudge{margin-top:8px;min-height:36px;font-size:14px;padding:0 12px}
 .pri{background:var(--acc)!important;color:#000!important;border:0!important;font-weight:700}
 .btnlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
 .row>button#share,.row>button#remind{flex:1 1 160px}
@@ -105,7 +106,7 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 <div id="frIn" hidden>
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><span class="note">Group code</span><div id="frCodeT" style="font:800 28px Outfit,sans-serif;letter-spacing:.04em"></div></div><button id="frInv" class="pri">Invite friends</button></div><p class="note">Sharing your <b id="frHab"></b> streak. Switch habits at the top to share another.</p></div>
 <h3 class="sh" style="display:flex;justify-content:space-between;align-items:center">Leaderboard <button id="frRef" class="icon" aria-label="Refresh" style="width:44px;padding:0">↻</button></h3>
-<ol class="lb" id="lb"></ol>
+<p class="note" id="frSum" style="margin:-4px 0 10px"></p><ol class="lb" id="lb"></ol>
 <button id="frLeave" class="danger" style="margin-top:16px">Leave group</button></div>
 </section>
 <section id="tSet" class="tab" hidden>
@@ -170,7 +171,15 @@ function yearHTML(y,h,todayK){const parts=narrow.matches?[[new Date(y,0,1),new D
 const logo=(c,u='')=>{const lit=[[0,3],[1,3],[1,2],[2,2],[2,1],[3,1],[3,0]].map(String);let r='';for(let x=0;x<4;x++)for(let y=0;y<4;y++){const on=lit.includes(x+','+y);r+=`<rect x="${22+x*15}" y="${22+y*15}" width="11" height="11" rx="3" fill="${on?c:'#34343a'}"/>`}
   return `<svg viewBox="0 0 104 104"><defs><linearGradient id="lg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#121215"/></linearGradient></defs><rect width="104" height="104" rx="26" fill="url(#lg${u})"/><rect x=".75" y=".75" width="102.5" height="102.5" rx="25.25" fill="none" stroke="#ffffff1a" stroke-width="1.5"/>${r}</svg>`};
 let MAXV=0;
-function render(){MAXV=Math.max(0,...Object.values(H()).map(Number).filter(n=>n>0&&n!==true));setTimeout(tell,0);const col=S.colors[S.cur]||COL[0];document.documentElement.style.setProperty('--acc',col);document.body.style.background=`radial-gradient(120% 60% at 50% 0,color-mix(in srgb,${col} 22%,#0d0d0f),#0d0d0f 60%) fixed`;$('sw').innerHTML=COL.map(c=>`<button class="sw" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c===col}" style="background:${c}"></button>`).join('');$('hLogo').innerHTML=logo(col,'h');const h=H(),t=new Date(),tk=key(t),y=t.getFullYear();
+let ICOL='';
+function setIcon(col){if(col===ICOL)return;ICOL=col;const svg=logo(col,'i').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" '),src='data:image/svg+xml,'+encodeURIComponent(svg);
+ let fav=document.querySelector('link[rel=icon]');if(!fav){fav=document.createElement('link');fav.rel='icon';document.head.append(fav)}fav.type='image/svg+xml';fav.href=src;
+ document.querySelector('meta[name=theme-color]')?.setAttribute('content','#0d0d0f');
+ const im=new Image();im.onload=()=>{const out={};for(const n of [180,192,512]){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.fillStyle='#121215';x.fillRect(0,0,n,n);x.drawImage(im,0,0,n,n);out[n]=c.toDataURL('image/png')}
+  document.querySelector('link[rel=apple-touch-icon]')?.setAttribute('href',out[180]);
+  const base=location.origin+location.pathname.replace(/index\.html$/,'');const m={name:'Streak',short_name:'Streak',start_url:base,scope:base,display:'standalone',orientation:'portrait',background_color:'#0d0d0f',theme_color:'#0d0d0f',icons:[{src:out[192],sizes:'192x192',type:'image/png'},{src:out[512],sizes:'512x512',type:'image/png'},{src:out[512],sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+  document.querySelector('link[rel=manifest]')?.setAttribute('href','data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m)))};im.src=src}
+function render(){MAXV=Math.max(0,...Object.values(H()).map(Number).filter(n=>n>0&&n!==true));setTimeout(tell,0);const col=S.colors[S.cur]||COL[0];document.documentElement.style.setProperty('--acc',col);document.body.style.background=`radial-gradient(120% 60% at 50% 0,color-mix(in srgb,${col} 22%,#0d0d0f),#0d0d0f 60%) fixed`;$('sw').innerHTML=COL.map(c=>`<button class="sw" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c===col}" style="background:${c}"></button>`).join('');$('hLogo').innerHTML=logo(col,'h');setIcon(col);const h=H(),t=new Date(),tk=key(t),y=t.getFullYear();
  $('chips').innerHTML=Object.keys(S.habits).map(n=>`<button data-h="${n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}" aria-pressed="${n===S.cur}"><i style="background:${S.colors[n]||COL[0]}"></i>${n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}</button>`).join('')+'<button id="chipAdd" aria-label="Add habit">＋ Add</button>';$('setT').textContent=S.cur;renderStats();
  $('habit').innerHTML=Object.keys(S.habits).map(n=>`<option${n===S.cur?' selected':''}>${n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}</option>`).join('');
  const min=Math.min(y,S.startYear||y);let out='';for(let i=y;i>=min;i--)out+=yearHTML(i,h,tk);$('years').innerHTML=out;
@@ -221,16 +230,22 @@ function frShow(){$('frOff').hidden=frOn();$('frJoin').hidden=!frOn()||!!S.fr;$(
  const q=new URLSearchParams(location.search).get('join');if(q&&!S.fr)$('frCode').value=q;
  if(S.fr){$('frCodeT').textContent=S.fr.group;$('frHab').textContent=S.cur;frPush().then(frLoad)}}
 async function frLoad(){if(!S.fr)return;try{const rows=await rpc('get_board',{p_group:S.fr.group})||[];
- $('lb').innerHTML=rows.length?rows.map((r,i)=>`<li class="${r.id===S.fr.id?'me':''}"><span class="rk">${i+1}</span><div style="min-width:0"><div class="nm">${esc(r.nickname)}${r.id===S.fr.id?' (you)':''}</div><div class="hb"><i style="background:${/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:'#30d158'}"></i>${esc(r.habit||'')}</div></div><div class="sk"><b>${+r.streak||0}</b><span>${r.weekly?(r.streak==1?'week':'weeks'):(r.streak==1?'day':'days')}</span></div></li>`).join(''):'<li><span></span><span class="note">No one here yet.</span></li>'}catch(e){$('lb').innerHTML='<li><span></span><span class="note">Could not load the leaderboard. Check your connection.</span></li>'}}
+ const tk=key(new Date()),hasDay=rows.some(r=>'last_day' in r);frRows=rows;
+ const done=rows.filter(r=>r.last_day===tk).length;$('frSum').textContent=hasDay&&rows.length?`${done} of ${rows.length} logged today`:'';
+ $('lb').innerHTML=rows.length?rows.map((r,i)=>{const me=r.id===S.fr.id,d=r.last_day===tk;return `<li class="${me?'me':''}"><span class="rk">${i+1}</span><div style="min-width:0"><div class="nm">${esc(r.nickname)}${me?' (you)':''}</div><div class="hb"><i style="background:${/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:'#30d158'}"></i>${esc(r.habit||'')}${hasDay?` · <span class="${d?'ok':'wait'}">${d?'✅ Done today':'⏳ Not yet today'}</span>`:''}</div>${hasDay&&!d&&!me?`<button class="nudge" data-i="${i}">👋 Nudge</button>`:''}</div><div class="sk"><b>${+r.streak||0}</b><span>${r.weekly?(r.streak==1?'week':'weeks'):(r.streak==1?'day':'days')}</span></div></li>`}).join(''):'<li><span></span><span class="note">No one here yet.</span></li>'}catch(e){$('lb').innerHTML='<li><span></span><span class="note">Could not load the leaderboard. Check your connection.</span></li>'}}
 let frT=null;
-async function frPush(){if(!S.fr||!frOn())return;const[c,b]=streaks();try{await rpc('update_board',{p_id:S.fr.id,p_secret:S.fr.secret,p_nick:S.fr.nick,p_habit:S.cur,p_color:S.colors[S.cur]||COL[0],p_streak:c,p_best:b,p_weekly:goal()<7})}catch(e){}}
+async function frPush(){if(!S.fr||!frOn())return;const[c,b]=streaks(),base={p_id:S.fr.id,p_secret:S.fr.secret,p_nick:S.fr.nick,p_habit:S.cur,p_color:S.colors[S.cur]||COL[0],p_streak:c,p_best:b,p_weekly:goal()<7},last=Object.keys(H()).sort().pop()||null;
+ try{await rpc('update_board2',{...base,p_last_day:last})}catch(e){try{await rpc('update_board',base)}catch(e2){}}}
 const frSoon=()=>{clearTimeout(frT);frT=setTimeout(()=>frPush().then(()=>{if(!$('tFr').hidden)frLoad()}),800)};
 $('frGo').onclick=async()=>{const nick=$('frNick').value.trim();let code=$('frCode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');$('frErr').textContent='';
  if(!nick){$('frErr').textContent='Pick a nickname first.';$('frNick').focus();return}
  if(code&&code.length<4){$('frErr').textContent='That group code looks too short.';return}
  if(!code)code='STRK-'+Math.random().toString(36).slice(2,6).toUpperCase();
  $('frGo').disabled=true;try{const r=await rpc('join_board',{p_group:code,p_nick:nick});const row=Array.isArray(r)?r[0]:r;S.fr={id:row.id,secret:row.secret,group:code,nick};save();history.replaceState(null,'',location.pathname+'#friends');frShow()}catch(e){$('frErr').textContent='Could not join. Check your connection and try again.'}$('frGo').disabled=false};
-$('frRef').onclick=frLoad;
+$('frRef').onclick=frLoad;let frRows=[];
+$('lb').onclick=async e=>{const b=e.target.closest('.nudge');if(!b)return;const r=frRows[+b.dataset.i],n=+r.streak||0,u=r.weekly?'week':'day';
+ const text=n?`Hey ${r.nickname}! 👋 Don't break your ${n}-${u} ${r.habit||''} streak, you haven't logged today yet 🔥`:`Hey ${r.nickname}! 👋 Time to log ${r.habit||'your habit'} today and start your streak 🔥`,link=location.origin+location.pathname+'#friends';
+ try{if(navigator.share){await navigator.share({text,url:link});return}}catch(x){return}try{await navigator.clipboard.writeText(text+' '+link);b.textContent='Copied ✓'}catch(x){}};
 $('frInv').onclick=async()=>{const link=location.origin+location.pathname+'?join='+encodeURIComponent(S.fr.group)+'#friends',text=`Join my Streak group and let's see who keeps their streak longest 🔥 Code: ${S.fr.group}`;
  try{if(navigator.share){await navigator.share({text,url:link});return}}catch(e){return}try{await navigator.clipboard.writeText(text+' '+link);$('frInv').textContent='Link copied'}catch(e){$('frInv').textContent=S.fr.group}setTimeout(()=>$('frInv').textContent='Invite friends',2000)};
 $('frLeave').onclick=async function(){if(!this.dataset.c){this.dataset.c=1;this.textContent='Tap again to leave';return}delete this.dataset.c;this.textContent='Leave group';try{await rpc('leave_board',{p_id:S.fr.id,p_secret:S.fr.secret})}catch(e){}delete S.fr;save();frShow()};
@@ -281,7 +296,7 @@ $('restore').onclick=()=>{try{const v=JSON.parse($('ta').value);if(v.habits){S=v
  const bg=$('wBg');bg.innerHTML='<i></i>'.repeat(900);const cells=[...bg.children];
  const tick=()=>{if(W.hidden)return;for(let k=0;k<6;k++)cells[Math.random()*cells.length|0].classList.toggle('on',Math.random()<.6)};
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(tick,180);for(let k=0;k<260;k++)tick();
- const wdraw=()=>{$('wCol').innerHTML=COL.map(c=>`<button class="sw" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c===wc}" style="background:${c}"></button>`).join('');document.documentElement.style.setProperty('--acc',wc);$('wLogo').innerHTML=logo(wc)};
+ const wdraw=()=>{$('wCol').innerHTML=COL.map(c=>`<button class="sw" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c===wc}" style="background:${c}"></button>`).join('');document.documentElement.style.setProperty('--acc',wc);$('wLogo').innerHTML=logo(wc);setIcon(wc)};
  $('wSug').innerHTML=['Gym','Reading','Walk','Water','Meditate','No sugar'].map(n=>`<button>${n}</button>`).join('');
  $('wSug').onclick=e=>{if(e.target.tagName==='BUTTON')$('wName').value=e.target.textContent};
  $('wCol').onclick=e=>{if(e.target.dataset.c){wc=e.target.dataset.c;wdraw()}};
