@@ -66,6 +66,7 @@ if(!S||!S.habits)S=window.claude?.hot?.data?.habits?window.claude.hot.data:{cur:
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>S);
 const COL=['#30d158','#0a84ff','#ff9500','#ff375f','#bf5af2','#ffd60a','#64d2ff'];S.colors=S.colors||{};
+if(!S.startYear){const ys=Object.values(S.habits).flatMap(h=>Object.keys(h)).map(k=>+k.slice(0,4));S.startYear=Math.min(new Date().getFullYear(),...ys);save()}
 const H=()=>S.habits[S.cur]||(S.habits[S.cur]={});
 function streaks(){const h=H(),t=new Date();let c=0,d=new Date(t);if(!h[key(d)])d.setDate(d.getDate()-1);while(h[key(d)]){c++;d.setDate(d.getDate()-1)}
  const ks=Object.keys(h).sort();let b=0,run=0,prev=null;for(const k of ks){const d=new Date(k+'T12:00');run=prev&&(d-prev)/864e5<1.5?run+1:1;b=Math.max(b,run);prev=d}return[c,b]}
@@ -77,7 +78,7 @@ function yearHTML(y,h,todayK){const first=new Date(y,0,1),off=(first.getDay()+6)
  return `<section class="year"><h2>${y}<small>${n} days</small></h2><div class="months">${months}</div><div class="grid" role="grid" aria-label="${y}">${cells}</div></section>`}
 function render(){setTimeout(tell,0);const col=S.colors[S.cur]||COL[0];document.documentElement.style.setProperty('--acc',col);document.body.style.background=`radial-gradient(120% 60% at 50% 0,color-mix(in srgb,${col} 22%,#0d0d0f),#0d0d0f 60%) fixed`;$('sw').innerHTML=COL.map(c=>`<button class="sw" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c===col}" style="background:${c}"></button>`).join('');document.querySelector('h1 svg').setAttribute('stroke',col);const h=H(),t=new Date(),tk=key(t),y=t.getFullYear();
  $('habit').innerHTML=Object.keys(S.habits).map(n=>`<option${n===S.cur?' selected':''}>${n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}</option>`).join('');
- const ys=Object.keys(h).map(k=>+k.slice(0,4));const min=Math.min(y,...ys);let out='';for(let i=y;i>=min;i--)out+=yearHTML(i,h,tk);$('years').innerHTML=out;
+ const min=Math.min(y,S.startYear||y);let out='';for(let i=y;i>=min;i--)out+=yearHTML(i,h,tk);$('years').innerHTML=out;
  const[c,b]=streaks();$('cur').textContent=c;$('best').textContent=b;$('tot').textContent=Object.keys(h).filter(k=>k.startsWith(y+'')).length;
  const done=!!h[tk];$('log').textContent=done?'✓ Done today — tap to undo':'Log today';$('log').classList.toggle('done',done)}
 const RN=window.ReactNativeWebView;S.rem=S.rem||{on:false,at:'20:00'};
@@ -92,7 +93,7 @@ $('sw').onclick=e=>{const c=e.target.dataset?.c;if(c){S.colors[S.cur]=c;save();r
 $('habit').onchange=e=>{S.cur=e.target.value;save();render()};
 $('add').onclick=()=>{const n=$('newName').value.trim();if(!n)return;S.habits[n]=S.habits[n]||{};if(!S.colors[n])S.colors[n]=COL[Object.keys(S.habits).length%COL.length];S.cur=n;$('newName').value='';save();render()};
 $('del').onclick=function(){if(Object.keys(S.habits).length<2)return;if(this.dataset.c){delete S.habits[S.cur];S.cur=Object.keys(S.habits)[0];delete this.dataset.c;this.textContent='Delete habit';save();render()}else{this.dataset.c=1;this.textContent='Tap again to delete'}};
-$('reset').onclick=function(){if(this.dataset.c){S={cur:'My habit',habits:{'My habit':{}},colors:{},rem:S.rem};save();location.reload()}else{this.dataset.c=1;this.textContent='Tap again to erase everything'}};
+$('reset').onclick=function(){if(this.dataset.c){S={cur:'My habit',habits:{'My habit':{}},colors:{},rem:S.rem,startYear:S.startYear};save();location.reload()}else{this.dataset.c=1;this.textContent='Tap again to erase everything'}};
 $('io').onclick=()=>{$('ta').value=JSON.stringify(S);$('dlg').showModal()};
 $('close').onclick=()=>$('dlg').close();
 $('copy').onclick=()=>navigator.clipboard?.writeText($('ta').value).catch(()=>{});
@@ -102,7 +103,7 @@ $('restore').onclick=()=>{try{const v=JSON.parse($('ta').value);if(v.habits){S=v
  $('wSug').innerHTML=['Gym','Reading','Walk','Water','Meditate','No sugar'].map(n=>`<button>${n}</button>`).join('');
  $('wSug').onclick=e=>{if(e.target.tagName==='BUTTON')$('wName').value=e.target.textContent};
  $('wCol').onclick=e=>{if(e.target.dataset.c){wc=e.target.dataset.c;wdraw()}};
- $('wGo').onclick=()=>{const n=$('wName').value.trim()||'My habit';S={cur:n,habits:{[n]:{}},colors:{[n]:wc},rem:S.rem,welcomed:true};save();W.hidden=true;render()};
+ $('wGo').onclick=()=>{const n=$('wName').value.trim()||'My habit';S={cur:n,habits:{[n]:{}},colors:{[n]:wc},rem:S.rem,welcomed:true,startYear:new Date().getFullYear()};save();W.hidden=true;render()};
  const fresh=!S.welcomed&&Object.values(S.habits).every(h=>!Object.keys(h).length);
  if(fresh){W.hidden=false;wdraw()}else if(!S.welcomed){S.welcomed=true;save()}}
 render();tell();
