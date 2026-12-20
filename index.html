@@ -46,6 +46,13 @@ dialog::backdrop{background:#000b}#inst{display:flex;align-items:center;gap:8px;
 #cel{text-align:center;max-width:360px}.medal{width:120px;height:120px;margin:8px auto 4px;border-radius:50%;display:grid;place-items:center;font:800 44px Outfit,sans-serif;color:#000;background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),var(--acc);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 25%,transparent),0 16px 50px color-mix(in srgb,var(--acc) 60%,transparent);animation:pop .7s cubic-bezier(.2,1.4,.4,1)}#cel h3{font-size:30px;margin:14px 0 4px}
 .grid i.just{animation:pulse .5s}@keyframes pulse{50%{transform:scale(1.6)}}
 @media(prefers-reduced-motion:reduce){.medal,.grid i.just{animation:none}}
+[hidden]{display:none!important}.wk{margin-bottom:12px}
+.pri{background:var(--acc)!important;color:#000!important;border:0!important;font-weight:700}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.row>button#share,.row>button#remind{flex:1 1 160px}
+.set{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px}.set summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}.set[open]{padding-bottom:16px}.set label{display:block;margin:12px 0 6px}.set select,.set input:not([type=checkbox]){width:100%;border-radius:14px}.set .chk{display:flex;gap:10px;align-items:center}.set .chk input{width:22px;height:22px;accent-color:var(--acc)}
+.wk{margin-top:4px}.wk span{font-weight:700}.bar{height:10px;border-radius:99px;background:var(--off);margin-top:6px;overflow:hidden}.bar div{height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+.grid i.on[style]{background:color-mix(in srgb,var(--acc) var(--o),var(--off))}
 .year h2 small{font-size:15px;color:var(--mute);font-weight:500}
 .months{display:grid;grid-template-columns:repeat(53,minmax(0,1fr));gap:2px;color:var(--mute);font-size:13px;height:20px;margin-bottom:4px}
 .months span{white-space:nowrap;overflow:visible}
@@ -68,14 +75,24 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 </header>
 <div id="inst" hidden><span>📲 Add Streak to your home screen</span><button id="instGo">Install</button><button id="instX" aria-label="Hide">✕</button></div>
 <button class="big" id="log">Log today</button>
-<div class="stats"><div><b id="cur">0</b><span>Current streak</span></div><div><b id="best">0</b><span>Best streak</span></div><div><b id="tot">0</b><span>This year</span></div></div>
+<div id="wk" class="wk" hidden><span id="wkT"></span><div class="bar"><div id="wkB"></div></div></div>
+<div class="stats"><div><b id="cur">0</b><span id="curL">Current streak</span></div><div><b id="best">0</b><span id="bestL">Best streak</span></div><div><b id="tot">0</b><span>This year</span></div></div>
 <div class="row" id="remRow" hidden><label style="display:flex;align-items:center;gap:10px;flex:1 1 220px"><input type="checkbox" id="remOn" style="width:22px;min-height:22px"> Daily reminder at</label><input type="time" id="remAt" value="20:00" aria-label="Reminder time" style="flex:0 1 140px"></div>
 <div class="badges" id="badges"></div>
 <div id="years"></div>
+<div class="row"><button id="share" class="pri">Share my streak</button><button id="remind">Daily reminder</button></div>
+<details class="set"><summary>Habit settings</summary>
+<label for="goal">Goal</label><select id="goal"><option value="7">Every day</option><option value="6">6 days a week</option><option value="5">5 days a week</option><option value="4">4 days a week</option><option value="3">3 days a week</option><option value="2">2 days a week</option><option value="1">1 day a week</option></select>
+<label class="chk"><input type="checkbox" id="amtOn"> Log an amount each day (brighter squares = bigger days)</label>
+<label for="unit">Unit</label><input id="unit" placeholder="minutes, sets, km, pages" maxlength="12">
+</details>
 <div class="row"><input id="newName" placeholder="New habit, e.g. Reading" aria-label="New habit name"><button id="add">Add habit</button><button id="del">Delete habit</button><button id="io">Backup</button><button id="reset">Reset all</button></div>
 <p class="note">Tap any past day to mark or unmark it. Saved on this device. Use Backup to copy it to another one.</p>
 </main>
 <div id="tip"></div>
+<dialog id="amt"><h3 style="margin-top:0" id="amtT">How much today?</h3><div style="display:flex;gap:8px;align-items:center"><input id="amtV" type="number" inputmode="decimal" min="0" step="any" style="flex:1;border-radius:14px"><span id="amtU" class="note" style="font-size:16px"></span></div><div class="row"><button id="amtSave" class="pri">Save</button><button id="amtDel">Remove day</button><button id="amtX">Cancel</button></div></dialog>
+<dialog id="shareDlg"><h3 style="margin-top:0">Share my streak</h3><img id="shareImg" alt="Your streak card" style="width:100%;border-radius:14px"><div class="row"><button id="shareGo" class="pri">Share</button><a id="shareDl" download="my-streak.png" class="btnlink">Save image</a><button id="shareX">Close</button></div></dialog>
+<dialog id="remDlg"><h3 style="margin-top:0">Daily reminder</h3><p class="note" style="font-size:16px">Adds a repeating event to your phone's calendar that alerts you every day at this time.</p><input type="time" id="remTime" value="20:00" style="width:100%;border-radius:14px"><div class="row"><a id="remGo" class="btnlink pri" download="streak-reminder.ics">Add to calendar</a><button id="remX">Close</button></div><p class="note">iPhone: tap Add to calendar, then Add All. Android: open the downloaded file with your Calendar app.</p></dialog>
 <canvas id="conf" aria-hidden="true"></canvas><dialog id="cel"><div class="medal" id="celM"></div><h3 id="celT"></h3><p id="celP" class="note" style="font-size:16px"></p><button class="big" id="celOk">Keep going</button></dialog>
 <dialog id="iosDlg"><h3 style="margin-top:0">Install on iPhone</h3><ol class="steps"><li>Open this page in <b>Safari</b></li><li>Tap the <b>Share</b> button <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-4px"><path d="M12 3v13M7 8l5-5 5 5M5 12v8h14v-8"/></svg> at the bottom</li><li>Scroll down, tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b>. Streak is now an app icon.</li></ol><button class="big" id="iosOk">Got it</button></dialog>
 <div id="welcome" hidden><div class="wglow"></div><div class="wbg" id="wBg" aria-hidden="true"></div><div class="wbox">
@@ -101,35 +118,75 @@ window.claude?.hot?.snapshot?.(()=>S);
 const COL=['#30d158','#0a84ff','#ff9500','#ff375f','#bf5af2','#ffd60a','#64d2ff'];S.colors=S.colors||{};
 if(!S.startYear){const ys=Object.values(S.habits).flatMap(h=>Object.keys(h)).map(k=>+k.slice(0,4));S.startYear=Math.min(new Date().getFullYear(),...ys);save()}
 const H=()=>S.habits[S.cur]||(S.habits[S.cur]={});
-function streaks(){const h=H(),t=new Date();let c=0,d=new Date(t);if(!h[key(d)])d.setDate(d.getDate()-1);while(h[key(d)]){c++;d.setDate(d.getDate()-1)}
+const goal=()=>+(S.goals?.[S.cur]||7),amtOn=()=>!!S.amt?.[S.cur]?.on;
+const monday=d=>{const m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-(m.getDay()+6)%7);return m};
+function weekCount(m){const h=H();let n=0;for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);if(h[key(d)])n++}return n}
+function streaks(){if(goal()<7)return wstreaks();return dstreaks()}
+function wstreaks(){const g=goal(),h=H();let m=monday(new Date()),c=0;if(weekCount(m)<g)m.setDate(m.getDate()-7);while(weekCount(m)>=g){c++;m.setDate(m.getDate()-7)}
+ const ks=Object.keys(h).sort();let b=c;if(ks.length){let w=monday(new Date(ks[0]+'T12:00')),run=0;const end=monday(new Date());while(w<=end){if(weekCount(w)>=g){run++;b=Math.max(b,run)}else if(+w!==+end)run=0;w.setDate(w.getDate()+7)}}return[c,b]}
+function dstreaks(){const h=H(),t=new Date();let c=0,d=new Date(t);if(!h[key(d)])d.setDate(d.getDate()-1);while(h[key(d)]){c++;d.setDate(d.getDate()-1)}
  const ks=Object.keys(h).sort();let b=0,run=0,prev=null;for(const k of ks){const d=new Date(k+'T12:00');run=prev&&(d-prev)/864e5<1.5?run+1:1;b=Math.max(b,run);prev=d}return[c,b]}
 const narrow=matchMedia('(max-width:600px)');narrow.onchange=()=>render();
 function gridHTML(first,end,h,todayK){const off=(first.getDay()+6)%7,cols=Math.ceil((off+(end-first)/864e5+1)/7);let cells='',months='',col=-1,n=0;for(let i=0;i<off;i++)cells+='<i class="pad"></i>';
  for(let d=new Date(first);d<=end;d.setDate(d.getDate()+1)){const k=key(d),fut=k>todayK;if(h[k])n++;
   const c=Math.floor((off+Math.round((d-first)/864e5))/7);if(d.getDate()===1&&c!==col){col=c;months+=`<span style="grid-column:${c+1}">${MON[d.getMonth()]}</span>`}
-  cells+=`<i data-k="${k}" class="${h[k]?'on':''}${fut?' fut':''}${k===todayK?' today':''}"></i>`}
+  cells+=`<i data-k="${k}"${h[k]&&amtOn()&&MAXV?` style="--o:${[30,55,78,100][Math.min(3,Math.ceil(h[k]/MAXV*4)-1)]}%"`:''} class="${h[k]?'on':''}${fut?' fut':''}${k===todayK?' today':''}"></i>`}
  const gc=`grid-template-columns:repeat(${cols},minmax(0,1fr))`;return[`<div class="months" style="${gc}">${months}</div><div class="grid" style="${gc}">${cells}</div>`,n]}
 function yearHTML(y,h,todayK){const parts=narrow.matches?[[new Date(y,0,1),new Date(y,5,30)],[new Date(y,6,1),new Date(y,11,31)]]:[[new Date(y,0,1),new Date(y,11,31)]];
  let html='',n=0;for(const[a,b]of parts){const[g,c]=gridHTML(a,b,h,todayK);html+=`<div class="half">${g}</div>`;n+=c}
  return `<section class="year"><h2>${y}<small>${n} day${n===1?"":"s"}</small></h2>${html}</section>`}
 const logo=(c,u='')=>{const lit=[[0,3],[1,3],[1,2],[2,2],[2,1],[3,1],[3,0]].map(String);let r='';for(let x=0;x<4;x++)for(let y=0;y<4;y++){const on=lit.includes(x+','+y);r+=`<rect x="${22+x*15}" y="${22+y*15}" width="11" height="11" rx="3" fill="${on?c:'#34343a'}"/>`}
   return `<svg viewBox="0 0 104 104"><defs><linearGradient id="lg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#121215"/></linearGradient></defs><rect width="104" height="104" rx="26" fill="url(#lg${u})"/><rect x=".75" y=".75" width="102.5" height="102.5" rx="25.25" fill="none" stroke="#ffffff1a" stroke-width="1.5"/>${r}</svg>`};
-function render(){setTimeout(tell,0);const col=S.colors[S.cur]||COL[0];document.documentElement.style.setProperty('--acc',col);document.body.style.background=`radial-gradient(120% 60% at 50% 0,color-mix(in srgb,${col} 22%,#0d0d0f),#0d0d0f 60%) fixed`;$('sw').innerHTML=COL.map(c=>`<button class="sw" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c===col}" style="background:${c}"></button>`).join('');$('hLogo').innerHTML=logo(col,'h');const h=H(),t=new Date(),tk=key(t),y=t.getFullYear();
+let MAXV=0;
+function render(){MAXV=Math.max(0,...Object.values(H()).map(Number).filter(n=>n>0&&n!==true));setTimeout(tell,0);const col=S.colors[S.cur]||COL[0];document.documentElement.style.setProperty('--acc',col);document.body.style.background=`radial-gradient(120% 60% at 50% 0,color-mix(in srgb,${col} 22%,#0d0d0f),#0d0d0f 60%) fixed`;$('sw').innerHTML=COL.map(c=>`<button class="sw" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c===col}" style="background:${c}"></button>`).join('');$('hLogo').innerHTML=logo(col,'h');const h=H(),t=new Date(),tk=key(t),y=t.getFullYear();
  $('habit').innerHTML=Object.keys(S.habits).map(n=>`<option${n===S.cur?' selected':''}>${n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}</option>`).join('');
  const min=Math.min(y,S.startYear||y);let out='';for(let i=y;i>=min;i--)out+=yearHTML(i,h,tk);$('years').innerHTML=out;
+ const W=goal()<7,u=W?'week':'day';$('curL').textContent=W?'Week streak':'Current streak';$('bestL').textContent=W?'Best weeks':'Best streak';$('wk').hidden=!W;if(W){const n=weekCount(monday(t)),g=goal();$('wkT').textContent=n>=g?`Week goal done ✓ ${n} days (goal ${g})`:`This week: ${n} of ${g} days`;$('wkB').style.width=Math.min(100,n/g*100)+'%'}
+ $('goal').value=goal();$('amtOn').checked=amtOn();$('unit').value=S.amt?.[S.cur]?.unit||'';$('unit').disabled=!amtOn();
  const[c,b]=streaks();badges();$('cur').textContent=c;$('best').textContent=b;$('tot').textContent=Object.keys(h).filter(k=>k.startsWith(y+'')).length;
- const done=!!h[tk];$('log').textContent=done?'✓ Done today — tap to undo':'Log today';$('log').classList.toggle('done',done)}
+ const done=!!h[tk],un=S.amt?.[S.cur]?.unit||'';$('log').textContent=done?(amtOn()?`✓ Today: ${h[tk]} ${un} — tap to edit`:'✓ Done today — tap to undo'):'Log today';$('log').classList.toggle('done',done)}
 const RN=window.ReactNativeWebView;S.rem=S.rem||{on:false,at:'20:00'};
 function tell(){if(!RN)return;const tk=key(new Date());RN.postMessage(JSON.stringify({type:'state',name:S.cur,color:S.colors[S.cur]||COL[0],days:Object.keys(H()).sort().slice(-400)}));RN.postMessage(JSON.stringify({type:'reminder',on:S.rem.on,at:S.rem.at,doneToday:Object.values(S.habits).some(h=>h[tk])}))}
 const MS=[[3,'Getting started'],[7,'One week strong'],[14,'Two weeks'],[30,'One month'],[50,'Fifty days'],[100,'Triple digits'],[200,'Unstoppable'],[365,'A whole year']];
-function badges(){const b=streaks()[1];$('badges').innerHTML=MS.map(([n,t])=>`<span class="badge${b>=n?' got':''}" title="${t}"><b>${n}</b>${b>=n?t:'days'}</span>`).join('')}
+const MW=[[2,'Two good weeks'],[4,'One month'],[8,'Two months'],[12,'Quarter year'],[26,'Half a year'],[52,'A whole year']];
+function badges(){const b=streaks()[1],W=goal()<7;$('badges').innerHTML=(W?MW:MS).map(([n,t])=>`<span class="badge${b>=n?' got':''}" title="${t}"><b>${n}</b>${b>=n?t:(W?'weeks':'days')}</span>`).join('')}
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('conf'),x=c.getContext('2d'),W=c.width=innerWidth*devicePixelRatio,Hh=c.height=innerHeight*devicePixelRatio,acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim(),cols=[acc,'#fff','#ffd60a',acc,'#0a84ff','#ff375f'];
  const P=Array.from({length:160},()=>({x:W/2,y:Hh*.35,vx:(Math.random()-.5)*28,vy:-Math.random()*26-6,r:Math.random()*6+4,c:cols[Math.random()*cols.length|0],a:Math.random()*6,s:(Math.random()-.5)*.4}));let f=0;
  (function step(){x.clearRect(0,0,W,Hh);for(const p of P){p.vy+=.7;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2*devicePixelRatio/2,p.r*devicePixelRatio/2);x.restore()}if(++f<150)requestAnimationFrame(step);else x.clearRect(0,0,W,Hh)})()}
-function celebrate(n,title){$('celM').textContent=n;$('celT').textContent=title+'!';$('celP').textContent=`${n} days in a row of ${S.cur}. That's a real habit forming.`;$('cel').showModal();confetti()}
+function celebrate(n,title,unit){$('celM').textContent=n;$('celT').textContent=title+'!';$('celP').textContent=unit==='days this week'?`You hit your ${S.cur} goal for this week. See you next week.`:`${n} ${unit||'days'} in a row of ${S.cur}. That's a real habit forming.`;$('cel').showModal();confetti()}
+$('goal').onchange=e=>{S.goals=S.goals||{};S.goals[S.cur]=+e.target.value;save();render()};
+$('amtOn').onchange=e=>{S.amt=S.amt||{};S.amt[S.cur]={...(S.amt[S.cur]||{}),on:e.target.checked};save();render()};
+$('unit').onchange=e=>{S.amt=S.amt||{};S.amt[S.cur]={...(S.amt[S.cur]||{}),unit:e.target.value.trim()};save();render()};
+function card(){const c=document.createElement('canvas'),W=1080,Hh=1350;c.width=W;c.height=Hh;const x=c.getContext('2d'),acc=S.colors[S.cur]||COL[0],h=H(),t=new Date(),y=t.getFullYear(),tk=key(t),[cur,best]=streaks(),wk=goal()<7;
+ const g=x.createRadialGradient(W/2,0,0,W/2,0,900);g.addColorStop(0,acc+'55');g.addColorStop(1,'#0d0d0f');x.fillStyle='#0d0d0f';x.fillRect(0,0,W,Hh);x.fillStyle=g;x.fillRect(0,0,W,Hh);
+ const rr=(a,b,w,hh,r,f)=>{x.beginPath();x.roundRect(a,b,w,hh,r);x.fillStyle=f;x.fill()};
+ rr(80,80,96,96,24,'#1e1e22');const lit=['0,3','1,3','1,2','2,2','2,1','3,1','3,0'];for(let i=0;i<4;i++)for(let j=0;j<4;j++)rr(100+i*15,100+j*15,11,11,3,lit.includes(i+','+j)?acc:'#34343a');
+ x.fillStyle='#f4f4f5';x.font='800 56px Outfit,sans-serif';x.fillText('Streak',200,148);
+ x.fillStyle='#8e8e96';x.font='500 40px Outfit,sans-serif';x.fillText(S.cur,80,290);
+ x.fillStyle=acc;x.font='800 260px Outfit,sans-serif';x.fillText(cur,72,540);const cw=x.measureText(String(cur)).width;
+ x.fillStyle='#f4f4f5';x.font='700 52px Outfit,sans-serif';x.fillText(wk?(cur===1?'week':'weeks'):(cur===1?'day':'days'),100+cw,480);x.fillStyle='#8e8e96';x.font='500 36px Outfit,sans-serif';x.fillText('in a row',100+cw,530);
+ const tot=Object.keys(h).filter(k=>k.startsWith(y+'')).length;x.font='600 36px Outfit,sans-serif';x.fillStyle='#f4f4f5';x.fillText(`Best: ${best} ${wk?(best===1?'week':'weeks'):(best===1?'day':'days')}   ·   ${tot} ${tot===1?"day":"days"} in ${y}`,80,630);
+ const first=new Date(y,0,1),off=(first.getDay()+6)%7,cs=15,gp=2.3,gx=80,gy=700;for(let d=new Date(first);d.getFullYear()===y;d.setDate(d.getDate()+1)){const i=off+Math.round((d-first)/864e5),c2=Math.floor(i/7),r=i%7,k=key(d);rr(gx+c2*(cs+gp),gy+r*(cs+gp),cs,cs,4,h[k]?acc:(k>tk?'#1a1a1d':'#2b2b30'))}
+ x.fillStyle='#8e8e96';x.font='500 26px Outfit,sans-serif';MON.forEach((m,i)=>{const d=new Date(y,i,1),c2=Math.floor((off+Math.round((d-first)/864e5))/7);x.fillText(m,gx+c2*(cs+gp),gy+7*(cs+gp)+40)});
+ const ms=(wk?MW:MS).filter(([n])=>best>=n);let bx=80;x.font='700 30px Outfit,sans-serif';for(const [n,tl] of ms.slice(-3)){const w=x.measureText(tl).width+90;rr(bx,1000,w,64,32,'#1e1e22');rr(bx+8,1008,48,48,24,acc);x.fillStyle='#000';x.font='800 22px Outfit,sans-serif';x.textAlign='center';x.fillText(n,bx+32,1040);x.textAlign='left';x.fillStyle='#f4f4f5';x.font='700 30px Outfit,sans-serif';x.fillText(tl,bx+68,1043);bx+=w+16;if(bx>900)break}
+ x.fillStyle='#8e8e96';x.font='500 30px Outfit,sans-serif';x.fillText('Track yours free: '+location.host+location.pathname.replace(/index\.html$/,''),80,1270);return c}
+let shareBlob=null;
+$('share').onclick=async()=>{await document.fonts.ready;const c=card();c.toBlob(b=>{shareBlob=b;const u=URL.createObjectURL(b);$('shareImg').src=u;$('shareDl').href=u;$('shareGo').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([b],'my-streak.png',{type:'image/png'})]}));$('shareDlg').showModal()},'image/png')};
+$('shareGo').onclick=async()=>{try{await navigator.share({files:[new File([shareBlob],'my-streak.png',{type:'image/png'})],text:`My ${S.cur} streak 🔥 Track yours: ${location.href.split('#')[0]}`})}catch(e){}};
+$('shareX').onclick=()=>$('shareDlg').close();
+function ics(){const [hh,mm]=($('remTime').value||'20:00').split(':'),t=new Date(),d=`${t.getFullYear()}${pad(t.getMonth()+1)}${pad(t.getDate())}`,st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+ const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Streak//EN','BEGIN:VEVENT','UID:streak-'+Date.now()+'@streak',`DTSTAMP:${st}`,`DTSTART:${d}T${hh}${mm}00`,'DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:Log your streak 🔥','DESCRIPTION:Open Streak and log today: '+location.href.split('#')[0],'URL:'+location.href.split('#')[0],'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Log your streak','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ $('remGo').href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}))}
+$('remind').onclick=()=>{if(RN){$('remRow').scrollIntoView({behavior:'smooth'});return}ics();$('remDlg').showModal()};$('remTime').onchange=ics;$('remX').onclick=()=>$('remDlg').close();
 $('celOk').onclick=()=>$('cel').close();
-function toggle(k){const h=H(),add=!h[k];add?h[k]=1:delete h[k];save();render();tell();
+let amtK=null;
+function toggle(k){if(amtOn()){amtK=k;const h=H(),d=new Date(k+'T12:00');$('amtT').textContent=(k===key(new Date())?'How much today?':'How much on '+d.toDateString()+'?');$('amtV').value=h[k]&&h[k]!==1?h[k]:'';$('amtU').textContent=S.amt[S.cur].unit||'';$('amtDel').hidden=!h[k];$('amt').showModal();$('amtV').focus();return}setDay(k,H()[k]?0:1)}
+$('amtSave').onclick=()=>{const v=parseFloat($('amtV').value);if(!(v>0)){$('amtV').focus();return}$('amt').close();setDay(amtK,v)};
+$('amtDel').onclick=()=>{$('amt').close();setDay(amtK,0)};$('amtX').onclick=()=>$('amt').close();
+$('amtV').onkeydown=e=>{if(e.key==='Enter')$('amtSave').click()};
+function setDay(k,v){const h=H(),add=v&&!h[k];v?h[k]=v:delete h[k];save();render();tell();
  if(add){const el=document.querySelector(`.grid i[data-k="${k}"]`);el?.classList.add('just');
+  if(goal()<7){const m=monday(new Date(k+'T12:00')),n=weekCount(m),tag='w:'+S.cur+':'+key(m);S.cele=S.cele||{};if(n===goal()&&!S.cele[tag]){S.cele[tag]=1;save();const c=streaks()[0],mm=MW.find(([x])=>x===c);setTimeout(()=>mm?celebrate(mm[0],mm[1],'weeks'):celebrate(n,'Week goal hit','days this week'),350)}return}
   const c=streaks()[0],m=MS.find(([n])=>n===c);S.cele=S.cele||{};const tag=S.cur+':'+c+':'+key(new Date());
   if(m&&k===key(new Date())&&!S.cele[tag]){S.cele[tag]=1;save();setTimeout(()=>celebrate(m[0],m[1]),350)}}}
 if(RN){$('remRow').hidden=false;$('remOn').checked=S.rem.on;$('remAt').value=S.rem.at;$('remOn').onchange=e=>{S.rem.on=e.target.checked;save();tell()};$('remAt').onchange=e=>{S.rem.at=e.target.value||'20:00';save();tell()};document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();tell()}})}
