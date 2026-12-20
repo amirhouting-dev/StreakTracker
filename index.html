@@ -41,6 +41,11 @@ button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visi
 @media(prefers-reduced-motion:reduce){.logo{animation:none}.wbg i{transition:none}}
 dialog::backdrop{background:#000b}#inst{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:8px 8px 8px 14px;margin-top:16px}#inst[hidden]{display:none}#inst span{flex:1;font-weight:700}#instGo{background:var(--acc);color:#000;border:0;font-weight:700}#instX{background:none;border:0;padding:0 12px}.steps{padding-left:20px;line-height:1.9;font-size:17px}
 .half+.half{margin-top:14px}.grid{gap:3px}@media(max-width:600px){.grid i{border-radius:4px}.year{padding:16px 14px}}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.badge{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--mute)}.badge b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#2b2b30;color:var(--mute)}.badge.got{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 50%,transparent)}.badge.got b{background:var(--acc);color:#000}
+#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+#cel{text-align:center;max-width:360px}.medal{width:120px;height:120px;margin:8px auto 4px;border-radius:50%;display:grid;place-items:center;font:800 44px Outfit,sans-serif;color:#000;background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),var(--acc);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 25%,transparent),0 16px 50px color-mix(in srgb,var(--acc) 60%,transparent);animation:pop .7s cubic-bezier(.2,1.4,.4,1)}#cel h3{font-size:30px;margin:14px 0 4px}
+.grid i.just{animation:pulse .5s}@keyframes pulse{50%{transform:scale(1.6)}}
+@media(prefers-reduced-motion:reduce){.medal,.grid i.just{animation:none}}
 .year h2 small{font-size:15px;color:var(--mute);font-weight:500}
 .months{display:grid;grid-template-columns:repeat(53,minmax(0,1fr));gap:2px;color:var(--mute);font-size:13px;height:20px;margin-bottom:4px}
 .months span{white-space:nowrap;overflow:visible}
@@ -65,11 +70,13 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 <button class="big" id="log">Log today</button>
 <div class="stats"><div><b id="cur">0</b><span>Current streak</span></div><div><b id="best">0</b><span>Best streak</span></div><div><b id="tot">0</b><span>This year</span></div></div>
 <div class="row" id="remRow" hidden><label style="display:flex;align-items:center;gap:10px;flex:1 1 220px"><input type="checkbox" id="remOn" style="width:22px;min-height:22px"> Daily reminder at</label><input type="time" id="remAt" value="20:00" aria-label="Reminder time" style="flex:0 1 140px"></div>
+<div class="badges" id="badges"></div>
 <div id="years"></div>
 <div class="row"><input id="newName" placeholder="New habit, e.g. Reading" aria-label="New habit name"><button id="add">Add habit</button><button id="del">Delete habit</button><button id="io">Backup</button><button id="reset">Reset all</button></div>
 <p class="note">Tap any past day to mark or unmark it. Saved on this device. Use Backup to copy it to another one.</p>
 </main>
 <div id="tip"></div>
+<canvas id="conf" aria-hidden="true"></canvas><dialog id="cel"><div class="medal" id="celM"></div><h3 id="celT"></h3><p id="celP" class="note" style="font-size:16px"></p><button class="big" id="celOk">Keep going</button></dialog>
 <dialog id="iosDlg"><h3 style="margin-top:0">Install on iPhone</h3><ol class="steps"><li>Open this page in <b>Safari</b></li><li>Tap the <b>Share</b> button <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-4px"><path d="M12 3v13M7 8l5-5 5 5M5 12v8h14v-8"/></svg> at the bottom</li><li>Scroll down, tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b>. Streak is now an app icon.</li></ol><button class="big" id="iosOk">Got it</button></dialog>
 <div id="welcome" hidden><div class="wglow"></div><div class="wbg" id="wBg" aria-hidden="true"></div><div class="wbox">
 <div class="logo" id="wLogo"></div>
@@ -110,11 +117,21 @@ const logo=(c,u='')=>{const lit=[[0,3],[1,3],[1,2],[2,2],[2,1],[3,1],[3,0]].map(
 function render(){setTimeout(tell,0);const col=S.colors[S.cur]||COL[0];document.documentElement.style.setProperty('--acc',col);document.body.style.background=`radial-gradient(120% 60% at 50% 0,color-mix(in srgb,${col} 22%,#0d0d0f),#0d0d0f 60%) fixed`;$('sw').innerHTML=COL.map(c=>`<button class="sw" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c===col}" style="background:${c}"></button>`).join('');$('hLogo').innerHTML=logo(col,'h');const h=H(),t=new Date(),tk=key(t),y=t.getFullYear();
  $('habit').innerHTML=Object.keys(S.habits).map(n=>`<option${n===S.cur?' selected':''}>${n.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')}</option>`).join('');
  const min=Math.min(y,S.startYear||y);let out='';for(let i=y;i>=min;i--)out+=yearHTML(i,h,tk);$('years').innerHTML=out;
- const[c,b]=streaks();$('cur').textContent=c;$('best').textContent=b;$('tot').textContent=Object.keys(h).filter(k=>k.startsWith(y+'')).length;
+ const[c,b]=streaks();badges();$('cur').textContent=c;$('best').textContent=b;$('tot').textContent=Object.keys(h).filter(k=>k.startsWith(y+'')).length;
  const done=!!h[tk];$('log').textContent=done?'✓ Done today — tap to undo':'Log today';$('log').classList.toggle('done',done)}
 const RN=window.ReactNativeWebView;S.rem=S.rem||{on:false,at:'20:00'};
 function tell(){if(!RN)return;const tk=key(new Date());RN.postMessage(JSON.stringify({type:'state',name:S.cur,color:S.colors[S.cur]||COL[0],days:Object.keys(H()).sort().slice(-400)}));RN.postMessage(JSON.stringify({type:'reminder',on:S.rem.on,at:S.rem.at,doneToday:Object.values(S.habits).some(h=>h[tk])}))}
-function toggle(k){const h=H();h[k]?delete h[k]:h[k]=1;save();render();tell()}
+const MS=[[3,'Getting started'],[7,'One week strong'],[14,'Two weeks'],[30,'One month'],[50,'Fifty days'],[100,'Triple digits'],[200,'Unstoppable'],[365,'A whole year']];
+function badges(){const b=streaks()[1];$('badges').innerHTML=MS.map(([n,t])=>`<span class="badge${b>=n?' got':''}" title="${t}"><b>${n}</b>${b>=n?t:'days'}</span>`).join('')}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('conf'),x=c.getContext('2d'),W=c.width=innerWidth*devicePixelRatio,Hh=c.height=innerHeight*devicePixelRatio,acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim(),cols=[acc,'#fff','#ffd60a',acc,'#0a84ff','#ff375f'];
+ const P=Array.from({length:160},()=>({x:W/2,y:Hh*.35,vx:(Math.random()-.5)*28,vy:-Math.random()*26-6,r:Math.random()*6+4,c:cols[Math.random()*cols.length|0],a:Math.random()*6,s:(Math.random()-.5)*.4}));let f=0;
+ (function step(){x.clearRect(0,0,W,Hh);for(const p of P){p.vy+=.7;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2*devicePixelRatio/2,p.r*devicePixelRatio/2);x.restore()}if(++f<150)requestAnimationFrame(step);else x.clearRect(0,0,W,Hh)})()}
+function celebrate(n,title){$('celM').textContent=n;$('celT').textContent=title+'!';$('celP').textContent=`${n} days in a row of ${S.cur}. That's a real habit forming.`;$('cel').showModal();confetti()}
+$('celOk').onclick=()=>$('cel').close();
+function toggle(k){const h=H(),add=!h[k];add?h[k]=1:delete h[k];save();render();tell();
+ if(add){const el=document.querySelector(`.grid i[data-k="${k}"]`);el?.classList.add('just');
+  const c=streaks()[0],m=MS.find(([n])=>n===c);S.cele=S.cele||{};const tag=S.cur+':'+c+':'+key(new Date());
+  if(m&&k===key(new Date())&&!S.cele[tag]){S.cele[tag]=1;save();setTimeout(()=>celebrate(m[0],m[1]),350)}}}
 if(RN){$('remRow').hidden=false;$('remOn').checked=S.rem.on;$('remAt').value=S.rem.at;$('remOn').onchange=e=>{S.rem.on=e.target.checked;save();tell()};$('remAt').onchange=e=>{S.rem.at=e.target.value||'20:00';save();tell()};document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();tell()}})}
 $('log').onclick=()=>toggle(key(new Date()));
 $('years').onclick=e=>{const k=e.target.dataset?.k;if(k&&!e.target.classList.contains('fut'))toggle(k)};
