@@ -47,7 +47,7 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 <div class="stats"><div><b id="cur">0</b><span>Current streak</span></div><div><b id="best">0</b><span>Best streak</span></div><div><b id="tot">0</b><span>This year</span></div></div>
 <div class="row" id="remRow" hidden><label style="display:flex;align-items:center;gap:10px;flex:1 1 220px"><input type="checkbox" id="remOn" style="width:22px;min-height:22px"> Daily reminder at</label><input type="time" id="remAt" value="20:00" aria-label="Reminder time" style="flex:0 1 140px"></div>
 <div id="years"></div>
-<div class="row"><input id="newName" placeholder="New habit, e.g. Reading" aria-label="New habit name"><button id="add">Add habit</button><button id="del">Delete habit</button><button id="io">Backup</button></div>
+<div class="row"><input id="newName" placeholder="New habit, e.g. Reading" aria-label="New habit name"><button id="add">Add habit</button><button id="del">Delete habit</button><button id="io">Backup</button><button id="reset">Reset all</button></div>
 <p class="note">Tap any past day to mark or unmark it. Saved on this device. Use Backup to copy it to another one.</p>
 </main>
 <div id="tip"></div>
@@ -60,7 +60,7 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 let S;
 function sample(){const days={},t=new Date();for(let i=0;i<620;i++){const d=new Date(t);d.setDate(t.getDate()-i);if(Math.random()<(i<250?.95:.82))days[key(d)]=1}return{cur:'Gym',habits:{Gym:days}}}
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-if(!S||!S.habits)S=window.claude?.hot?.data?.habits?window.claude.hot.data:sample();
+if(!S||!S.habits)S=window.claude?.hot?.data?.habits?window.claude.hot.data:{cur:'My habit',habits:{'My habit':{}}};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>S);
 const COL=['#30d158','#0a84ff','#ff9500','#ff375f','#bf5af2','#ffd60a','#64d2ff'];S.colors=S.colors||{};
@@ -90,6 +90,7 @@ $('sw').onclick=e=>{const c=e.target.dataset?.c;if(c){S.colors[S.cur]=c;save();r
 $('habit').onchange=e=>{S.cur=e.target.value;save();render()};
 $('add').onclick=()=>{const n=$('newName').value.trim();if(!n)return;S.habits[n]=S.habits[n]||{};if(!S.colors[n])S.colors[n]=COL[Object.keys(S.habits).length%COL.length];S.cur=n;$('newName').value='';save();render()};
 $('del').onclick=function(){if(Object.keys(S.habits).length<2)return;if(this.dataset.c){delete S.habits[S.cur];S.cur=Object.keys(S.habits)[0];delete this.dataset.c;this.textContent='Delete habit';save();render()}else{this.dataset.c=1;this.textContent='Tap again to delete'}};
+$('reset').onclick=function(){if(this.dataset.c){S={cur:'My habit',habits:{'My habit':{}},colors:{},rem:S.rem};save();delete this.dataset.c;this.textContent='Reset all';render()}else{this.dataset.c=1;this.textContent='Tap again to erase everything'}};
 $('io').onclick=()=>{$('ta').value=JSON.stringify(S);$('dlg').showModal()};
 $('close').onclick=()=>$('dlg').close();
 $('copy').onclick=()=>navigator.clipboard?.writeText($('ta').value).catch(()=>{});
