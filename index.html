@@ -215,7 +215,7 @@ function tab(){const id={'#stats':'tStats','#settings-page':'tSet','#friends':'t
 // ---- Friends leaderboard (Supabase). Fill in your project URL and anon (public) key.
 const SB={url:'',key:''};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-async function rpc(fn,body){const r=await fetch(SB.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
+async function rpc(fn,body){const r=await fetch(SB.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB.key,...(SB.key.startsWith('eyJ')?{Authorization:'Bearer '+SB.key}:{}),'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
 const frOn=()=>!!(SB.url&&SB.key);
 function frShow(){$('frOff').hidden=frOn();$('frJoin').hidden=!frOn()||!!S.fr;$('frIn').hidden=!frOn()||!S.fr;
  const q=new URLSearchParams(location.search).get('join');if(q&&!S.fr)$('frCode').value=q;
