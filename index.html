@@ -120,6 +120,7 @@ header .icon{width:46px;height:46px;padding:0;display:grid;place-items:center}
 @media (prefers-reduced-motion:reduce){.palb,.palb *{animation:none!important}}
 .grid i.frz{background:#64d2ff;opacity:.75}
 .hist{max-width:480px}.hist h3{margin:0}.hist ol{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px;max-height:60vh;overflow:auto}.hist li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--bg)}.hist .dt{width:92px;flex:none;font-weight:700}.hist .st{width:26px;text-align:center}.hist .who{display:flex;gap:4px;flex-wrap:wrap;flex:1}.hist .who .av{width:24px;height:24px;font-size:11px}.hist .pp{display:flex;gap:4px}.hist .pp img{width:40px;height:40px;border-radius:8px;object-fit:cover;cursor:pointer}
+.pushc .row{gap:8px}.pushc select{width:auto;flex:1}.pushask{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 10px 10px 14px;border-radius:18px;background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line))}.pushask>span{font-size:24px}.pushask>div{flex:1;min-width:0}.pushask b{display:block}.pushask .note{font-size:14px}.pushask .icon{width:40px;min-height:40px;padding:0}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:99;max-width:min(90vw,420px);padding:12px 18px;border-radius:16px;background:#1c1c1e;border:1px solid var(--line);font-weight:700;text-align:center;box-shadow:0 10px 30px #0008;transition:.25s}.toast.on{opacity:1;transform:translate(-50%,0)}
 .chal{display:grid;gap:10px}.chal h4{margin:0;font-size:20px}.chal .bar{height:8px;border-radius:9px;background:var(--off);overflow:hidden}.chal .bar i{display:block;height:100%;background:var(--acc)}.chal ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}.chal li{display:flex;align-items:center;gap:10px}.chal li .av{width:28px;height:28px;font-size:12px}.chal li span{flex:1}.chal li b{color:var(--acc)}.chal .row{gap:8px}.chal input{flex:1;min-width:0}.chal select{width:auto}
 .proof{display:flex;align-items:center;gap:12px;margin:-4px 0 14px;padding:10px 10px 10px 14px;border-radius:18px;background:var(--card);border:1px dashed color-mix(in srgb,var(--acc) 60%,transparent)}.proof>div{flex:1;min-width:0}.proof b{display:block}.proof .note{font-size:14px}.proof img{width:52px;height:52px;border-radius:12px;object-fit:cover}
@@ -163,7 +164,7 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 <div class="htop"><button class="palb" id="palB" aria-label="Sparky, your streak buddy. Tap for a pep talk"></button><div class="hnum"><b id="cur">0</b><span id="curL">day streak</span><span class="frzc" id="frzC" hidden></span></div></div>
 <div class="bub" role="status"><b id="palN">Sparky</b><span id="palT"></span></div>
 <div class="wstrip" id="wstrip" aria-label="This week"></div></div>
-<button class="big" id="log">Log today</button><div class="left" id="left" hidden></div>
+<button class="big" id="log">Log today</button><div class="left" id="left" hidden></div><div class="pushask" id="pushAsk" hidden><span>🔔</span><div><b>Let Sparky remind you</b><span class="note">Get an alert before your streak ends</span></div><button id="pushAskGo" class="pri">Turn on</button><button id="pushAskX" class="icon" aria-label="Not now">✕</button></div>
 <div id="proof" class="proof" hidden><img id="pfImg" alt="Your photo for today" hidden><div><b id="pfT">Add photo proof</b><span class="note" id="pfS">Show your group what you did today</span></div><button id="pfBtn">📸 Add</button><input type="file" id="pfIn" accept="image/*" hidden></div>
 <div id="wk" class="wk" hidden><span id="wkT"></span><div class="bar"><div id="wkB"></div></div></div>
 <div class="stats"><div><i>🏆</i><b id="best">0</b><span id="bestL">Best streak</span></div><div><i>📅</i><b id="tot">0</b><span>This year</span></div><div><i>🧊</i><b id="frzN">0</b><span>Freezes</span></div></div>
@@ -196,7 +197,8 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 <label class="chk"><input type="checkbox" id="amtOn"> Log an amount each day (brighter squares = bigger days)</label>
 <label for="unit">Unit</label><input id="unit" placeholder="minutes, sets, km, pages" maxlength="12">
 <button id="del" class="danger">Delete this habit</button></div>
-<div class="card"><h3 class="sh">Feel</h3><label class="chk"><input type="checkbox" id="snd"> Sounds &amp; vibration when you log</label><p class="note">Vibration works on Android. iPhones play the sound only.</p></div>
+<div class="card"><h3 class="sh">Alerts from Sparky</h3><div class="pushc"><p class="note" id="pushS">Get a phone alert when your streak is about to end, and when friends nudge or cheer you.</p><div class="row"><select id="pushHr" aria-label="Reminder time"></select><button id="pushBtn" class="pri">🔔 Turn on</button></div></div>
+<h3 class="sh">Feel</h3><label class="chk"><input type="checkbox" id="snd"> Sounds &amp; vibration when you log</label><p class="note">Vibration works on Android. iPhones play the sound only.</p></div>
 <div class="card"><h3 class="sh">Reminder</h3><p class="note">Get a daily alert at your chosen time.</p><button id="remind">Set daily reminder</button><div class="row" id="remRow" hidden><label style="display:flex;align-items:center;gap:10px;flex:1 1 220px"><input type="checkbox" id="remOn" style="width:22px;min-height:22px"> Daily reminder at</label><input type="time" id="remAt" value="20:00" aria-label="Reminder time" style="flex:0 1 140px"></div></div>
 <div class="card"><h3 class="sh">Your data</h3><p class="note">Saved on this device only. Use Backup to move it to another phone.</p><div class="row"><button id="io">Backup / restore</button><button id="reset" class="danger">Reset all</button></div></div>
 </section>
@@ -293,7 +295,7 @@ function render(){MAXV=Math.max(0,...Object.values(H()).map(Number).filter(n=>n>
  const min=Math.min(y,S.startYear||y);let out='';for(let i=y;i>=min;i--)out+=yearHTML(i,h,tk);$('years').innerHTML=out;
  const W=goal()<7,u=W?'week':'day';$('curL').textContent=W?'week streak':'day streak';$('bestL').textContent=W?'Best weeks':'Best streak';$('wk').hidden=!W;if(W){const n=weekCount(monday(t)),g=goal();$('wkT').textContent=n>=g?`Week goal done ✓ ${n} days (goal ${g})`:`This week: ${n} of ${g} days`;$('wkB').style.width=Math.min(100,n/g*100)+'%'}
  $('goal').value=goal();$('amtOn').checked=amtOn();$('unit').value=S.amt?.[S.cur]?.unit||'';$('unit').disabled=!amtOn();
- const[c,b]=streaks();{const be=Math.max(0,...Object.keys(S.habits).map(n=>{const o=S.cur;S.cur=n;const r=streaks()[1];S.cur=o;return r}));if(be>(S.bestEver||0)){const old=S.bestEver||0;S.bestEver=be;save();const nu=OUT.find(x=>x[2]>old&&x[2]<=be&&x[2]>0);if(nu&&old>0)setTimeout(()=>toast(`New look unlocked for Sparky: ${nu[1]} ${nu[3]} Wear it from Stats`),3200)}}badges();palUpdate();scrollToday();$('cur').textContent=c;$('best').textContent=b;$('tot').textContent=Object.keys(h).filter(k=>k.startsWith(y+'')).length;
+ try{pushUI()}catch(e){}const[c,b]=streaks();{const be=Math.max(0,...Object.keys(S.habits).map(n=>{const o=S.cur;S.cur=n;const r=streaks()[1];S.cur=o;return r}));if(be>(S.bestEver||0)){const old=S.bestEver||0;S.bestEver=be;save();const nu=OUT.find(x=>x[2]>old&&x[2]<=be&&x[2]>0);if(nu&&old>0)setTimeout(()=>toast(`New look unlocked for Sparky: ${nu[1]} ${nu[3]} Wear it from Stats`),3200)}}badges();palUpdate();scrollToday();$('cur').textContent=c;$('best').textContent=b;$('tot').textContent=Object.keys(h).filter(k=>k.startsWith(y+'')).length;
  $('proof').hidden=!(S.fr&&frOn()&&h[tk]);if(S.proof?.day===tk){$('pfImg').src=S.proof.url;$('pfImg').hidden=false;$('pfT').textContent='Photo proof added';$('pfS').textContent='Your group can see it on Friends';$('pfBtn').textContent='Change'}else{$('pfImg').hidden=true;$('pfT').textContent='Add photo proof';$('pfS').textContent='Show your group what you did today';$('pfBtn').textContent='📸 Add'}
  const done=!!h[tk],un=S.amt?.[S.cur]?.unit||'';$('log').textContent=done?(amtOn()?`✓ Today: ${h[tk]} ${un} — tap to edit`:'✓ Done today — tap to undo'):'Log today';$('log').classList.toggle('done',done)}
 const RN=window.ReactNativeWebView;S.rem=S.rem||{on:false,at:'20:00'};
@@ -388,7 +390,7 @@ let frT=null;
 async function frPush(){if(!S.fr||!frOn())return;const[c,b]=streaks(),base={p_id:S.fr.id,p_secret:S.fr.secret,p_nick:S.fr.nick,p_habit:S.cur,p_color:S.colors[S.cur]||COL[0],p_streak:c,p_best:b,p_weekly:goal()<7},last=Object.keys(H()).sort().pop()||null;
  try{await rpc('update_board2',{...base,p_last_day:last})}catch(e){try{await rpc('update_board',base)}catch(e2){}}
  const from=new Date();from.setDate(from.getDate()-59);const fk=key(from);try{await rpc('sync_days',{p_id:S.fr.id,p_secret:S.fr.secret,p_from:fk,p_days:Object.keys(H()).filter(k=>k>=fk&&H()[k])})}catch(e){}}
-const frSoon=()=>{clearTimeout(frT);frT=setTimeout(()=>frPush().then(()=>{if(!$('tFr').hidden)frLoad()}),800)};
+const frSoon=()=>{clearTimeout(frT);frT=setTimeout(()=>{pushSync();frPush().then(()=>{if(!$('tFr').hidden)frLoad()})},800)};
 $('frGo').onclick=async()=>{const nick=$('frNick').value.trim();let code=$('frCode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');$('frErr').textContent='';
  if(!nick){$('frErr').textContent='Pick a nickname first.';$('frNick').focus();return}
  if(code&&code.length<4){$('frErr').textContent='That group code looks too short.';return}
@@ -402,6 +404,7 @@ async function rxCheck(){if(!S.fr||!frOn())return;try{const RX={};for(const x of
 setInterval(()=>{if(!document.hidden)rxCheck()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rxCheck()});setTimeout(rxCheck,1500);
 $('lb').onclick=async e=>{const rb=e.target.closest('button.rb');if(rb){const on=rb.classList.toggle('on');rb.setAttribute('aria-pressed',on);const m=rb.textContent.match(/\d+/),n=(m?+m[0]:0)+(on?1:-1);rb.textContent=rb.dataset.e+(n>0?' '+n:'');rb.disabled=true;try{await rpc('react',{p_from:S.fr.id,p_secret:S.fr.secret,p_to:rb.dataset.to,p_emoji:rb.dataset.e,p_day:key(new Date())})}catch(x){}frLoad();return}
  const b=e.target.closest('.nudge');if(!b)return;const r=frRows[+b.dataset.i],n=+r.streak||0,u=r.weekly?'week':'day';
+ try{if(await rpc('push_nudge',{p_from:S.fr.id,p_secret:S.fr.secret,p_to:r.id})){b.textContent='Sent ✓';b.disabled=true;toast(`👋 Nudge sent to ${r.nickname}'s phone`);feel('on');return}}catch(x){}
  const text=n?`Hey ${r.nickname}! 👋 Don't break your ${n}-${u} ${r.habit||''} streak, you haven't logged today yet 🔥`:`Hey ${r.nickname}! 👋 Time to log ${r.habit||'your habit'} today and start your streak 🔥`,link=location.origin+location.pathname+'#friends';
  try{if(navigator.share){await navigator.share({text,url:link});return}}catch(x){return}try{await navigator.clipboard.writeText(text+' '+link);b.textContent='Copied ✓'}catch(x){}};
 $('frInv').onclick=async()=>{const link=location.origin+location.pathname+'?join='+encodeURIComponent(S.fr.group)+'#friends',text=`Join my Streak group and let's see who keeps their streak longest 🔥 Code: ${S.fr.group}`;
@@ -502,6 +505,23 @@ async function histOpen(){const h=H(),F=FZ(),t=new Date(),L=[];for(let i=0;i<30;
   const pics={};await Promise.all(L.slice(0,7).map(async([k])=>{try{pics[k]=(await rpc('get_photos',{p_group:S.fr.group,p_day:k})||[]).filter(x=>AVOK.test(x.photo||''))}catch(e){}}));HPICS=pics;draw(who,pics)}catch(e){}}
 let HPICS={};$('histBtn').onclick=histOpen;$('histX').onclick=()=>$('hist').close();
 $('histL').onclick=e=>{const im=e.target.closest('img[data-j]');if(!im)return;const x=HPICS[im.dataset.k][+im.dataset.j];$('phBig').src=x.photo;$('phCap').textContent=x.nickname+' · '+im.dataset.k;$('phDlg').showModal()};
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!RN;
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const u8=b=>{b=b.replace(/-/g,'+').replace(/_/g,'/');const r=atob(b+'='.repeat((4-b.length%4)%4));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+function pushUI(){const on=!!S.push&&window.Notification?.permission!=='denied';const hs=$('pushHr');if(!hs.options.length)hs.innerHTML=[...Array(24)].map((_,h)=>`<option value="${h}">Remind me at ${h<10?'0':''}${h}:00</option>`).join('');hs.value=S.push?.hour??20;
+ $('pushBtn').textContent=on?'Turn off':'🔔 Turn on';$('pushS').textContent=!pushOK()?(IOS&&!STANDALONE?'On iPhone, add Streak to your Home Screen first (Share → Add to Home Screen), then open it from there to turn on alerts.':'Alerts are not supported in this browser.'):on?'✅ Alerts are on. Sparky will remind you if you haven\'t logged by your reminder time.':'Get a phone alert when your streak is about to end, and when friends nudge or cheer you.';
+ $('pushBtn').disabled=!pushOK();$('pushAsk').hidden=on||S.pushAskX||!pushOK()||!Object.keys(H()).length}
+async function pushOn(){if(!pushOK()){toast(IOS&&!STANDALONE?'Add Streak to your Home Screen first, then open it from there 📲':'Alerts are not supported in this browser');return}
+ try{const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Alerts are blocked. Allow notifications for Streak in your phone settings.');return}
+  let pub=await rpc('get_vapid',{});if(!pub){const r=await fetch(SB.url+'/functions/v1/push',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key},body:JSON.stringify({type:'init'})});pub=(await r.json()).pub}
+  if(!pub)throw 0;const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(pub)});
+  const hour=+$('pushHr').value||20,r=(await rpc('save_push',{p_id:S.push?.id||null,p_secret:S.push?.secret||null,p_sub:sub.toJSON(),p_tz:-new Date().getTimezoneOffset(),p_hour:hour})||[])[0];if(!r)throw 0;
+  S.push={id:r.id,secret:r.secret,hour};save();await pushSync();pushUI();feel('on');toast('🔔 Alerts are on. Sparky has your back!')}catch(e){toast('Could not turn on alerts. Try again in a moment.')}}
+async function pushOff(){try{const reg=await navigator.serviceWorker.ready;(await reg.pushManager.getSubscription())?.unsubscribe();if(S.push)await rpc('drop_push',{p_id:S.push.id,p_secret:S.push.secret})}catch(e){}delete S.push;save();pushUI();toast('Alerts are off')}
+async function pushSync(){if(!S.push)return;const h=H(),ks=Object.keys(h).filter(k=>h[k]).sort();try{await rpc('push_state',{p_id:S.push.id,p_secret:S.push.secret,p_habit:S.cur,p_streak:goal()<7?0:streaks()[0],p_last_day:ks[ks.length-1]||null,p_tz:-new Date().getTimezoneOffset(),p_hour:S.push.hour??20,p_entry:S.fr?.id||null,p_entry_secret:S.fr?.secret||null})}catch(e){}}
+$('pushBtn').onclick=()=>S.push&&Notification.permission!=='denied'?pushOff():pushOn();
+$('pushHr').onchange=()=>{if(S.push){S.push.hour=+$('pushHr').value;save();pushSync();toast('Reminder time saved')}};
+$('pushAskGo').onclick=pushOn;$('pushAskX').onclick=()=>{S.pushAskX=1;save();pushUI()};
 function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.append(el)}el.textContent=t;el.classList.add('on');feel('off');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 $('years').onmousemove=e=>{const k=e.target.dataset?.k,tp=$('tip');if(!k){tp.style.display='none';return}const d=new Date(k+'T12:00');tp.textContent=d.toDateString()+(H()[k]?' · done':'');tp.style.display='block';tp.style.left=e.clientX+12+'px';tp.style.top=e.clientY-34+'px'};
 $('years').onmouseleave=()=>$('tip').style.display='none';
@@ -553,7 +573,7 @@ $('restore').onclick=()=>{try{const v=JSON.parse($('ta').value);if(v.habits){S=v
  $('instGo').onclick=async()=>{if(dp){dp.prompt();const r=await dp.userChoice;if(r.outcome==='accepted')I.hidden=true;dp=null}else $('iosDlg').showModal()};
  $('iosOk').onclick=()=>$('iosDlg').close();
  $('instX').onclick=()=>{I.hidden=true;try{localStorage.setItem('streak-inst-x','1')}catch(e){}}}
-applyFreeze();render();tell();
+applyFreeze();render();tell();try{pushUI();pushSync()}catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
