@@ -213,7 +213,7 @@ function ics(){const [hh,mm]=($('remTime').value||'20:00').split(':'),t=new Date
 $('remind').onclick=()=>{if(RN){$('remRow').scrollIntoView({behavior:'smooth'});return}ics();$('remDlg').showModal()};$('remTime').onchange=ics;$('remX').onclick=()=>$('remDlg').close();
 function tab(){const id={'#stats':'tStats','#settings-page':'tSet','#friends':'tFr'}[location.hash]||'tHome';if(id==='tFr')frShow();for(const t of ['tHome','tStats','tFr','tSet'])$(t).hidden=t!==id;document.querySelectorAll('#tabs a').forEach(a=>a.dataset.t===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 // ---- Friends leaderboard (Supabase). Fill in your project URL and anon (public) key.
-const SB={url:'',key:''};
+const SB={url:'https://ywrnexnetimblqozhxzw.supabase.co',key:'sb_publishable_3GA2xtffsQdTSNJhatgIDQ_a6A6O9rE'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 async function rpc(fn,body){const r=await fetch(SB.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB.key,...(SB.key.startsWith('eyJ')?{Authorization:'Bearer '+SB.key}:{}),'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
 const frOn=()=>!!(SB.url&&SB.key);
