@@ -24,6 +24,7 @@ button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visi
 .year h2{margin:0 0 8px;font-size:32px;line-height:1;display:flex;justify-content:space-between;align-items:baseline}
 .sw{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2px solid transparent}.sw[aria-pressed=true]{border-color:#fff}
 #welcome{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}#welcome[hidden]{display:none}.wbox{max-width:420px;width:100%}.wbox svg{width:64px;height:64px;color:var(--acc)}.wbox h2{font-size:38px;line-height:1.05;margin:12px 0 8px}.wbox p{color:var(--mute);margin:0 0 24px}.wbox label{display:block;font-weight:700;margin:16px 0 8px}.wbox input{width:100%;border-radius:14px}.wsug{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.wsug button{min-height:36px;font-size:15px}.wcol{display:flex;gap:10px;flex-wrap:wrap}.wcol .sw{width:40px;height:40px}
+dialog::backdrop{background:#000b}#inst{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:8px 8px 8px 14px;margin-top:16px}#inst[hidden]{display:none}#inst span{flex:1;font-weight:700}#instGo{background:var(--acc);color:#000;border:0;font-weight:700}#instX{background:none;border:0;padding:0 12px}.steps{padding-left:20px;line-height:1.9;font-size:17px}
 .year h2 small{font-size:15px;color:var(--mute);font-weight:500}
 .months{display:grid;grid-template-columns:repeat(53,minmax(0,1fr));gap:2px;color:var(--mute);font-size:13px;height:20px;margin-bottom:4px}
 .months span{white-space:nowrap;overflow:visible}
@@ -44,6 +45,7 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 <h1><svg viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Streak</h1>
 <div style="display:flex;gap:8px;align-items:center"><select id="habit" aria-label="Habit"></select><div id="sw" role="group" aria-label="Habit colour" style="display:flex;gap:6px"></div></div>
 </header>
+<div id="inst" hidden><span>📲 Add Streak to your home screen</span><button id="instGo">Install</button><button id="instX" aria-label="Hide">✕</button></div>
 <button class="big" id="log">Log today</button>
 <div class="stats"><div><b id="cur">0</b><span>Current streak</span></div><div><b id="best">0</b><span>Best streak</span></div><div><b id="tot">0</b><span>This year</span></div></div>
 <div class="row" id="remRow" hidden><label style="display:flex;align-items:center;gap:10px;flex:1 1 220px"><input type="checkbox" id="remOn" style="width:22px;min-height:22px"> Daily reminder at</label><input type="time" id="remAt" value="20:00" aria-label="Reminder time" style="flex:0 1 140px"></div>
@@ -52,6 +54,7 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--ink);border:1p
 <p class="note">Tap any past day to mark or unmark it. Saved on this device. Use Backup to copy it to another one.</p>
 </main>
 <div id="tip"></div>
+<dialog id="iosDlg"><h3 style="margin-top:0">Install on iPhone</h3><ol class="steps"><li>Open this page in <b>Safari</b></li><li>Tap the <b>Share</b> button <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-4px"><path d="M12 3v13M7 8l5-5 5 5M5 12v8h14v-8"/></svg> at the bottom</li><li>Scroll down, tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b>. Streak is now an app icon.</li></ol><button class="big" id="iosOk">Got it</button></dialog>
 <div id="welcome" hidden><div class="wbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><h2>Welcome to Streak</h2><p>Pick one thing you want to do every day. Each day you do it, a square lights up.</p><label for="wName">What do you want to track?</label><input id="wName" placeholder="e.g. Gym, Reading, Walk" maxlength="30"><div class="wsug" id="wSug"></div><label>Pick a colour</label><div id="wCol" class="wcol"></div><button class="big" id="wGo">Start tracking</button></div></div>
 <dialog id="dlg"><h3 style="margin-top:0">Backup</h3><p class="note">Copy this text to keep it, or paste a backup and press Restore.</p><textarea id="ta"></textarea><div class="row"><button id="copy">Copy</button><button id="restore">Restore</button><button id="close">Close</button></div></dialog>
 <script>
@@ -106,6 +109,14 @@ $('restore').onclick=()=>{try{const v=JSON.parse($('ta').value);if(v.habits){S=v
  $('wGo').onclick=()=>{const n=$('wName').value.trim()||'My habit';S={cur:n,habits:{[n]:{}},colors:{[n]:wc},rem:S.rem,welcomed:true,startYear:new Date().getFullYear()};save();W.hidden=true;render()};
  const fresh=!S.welcomed&&Object.values(S.habits).every(h=>!Object.keys(h).length);
  if(fresh){W.hidden=false;wdraw()}else if(!S.welcomed){S.welcomed=true;save()}}
+{const I=$('inst'),sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let dp=null;
+ const hid=()=>{try{return localStorage.getItem('streak-inst-x')}catch(e){}};
+ if(!sa&&!hid()&&ios)I.hidden=false;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!sa&&!hid())I.hidden=false});
+ addEventListener('appinstalled',()=>I.hidden=true);
+ $('instGo').onclick=async()=>{if(dp){dp.prompt();const r=await dp.userChoice;if(r.outcome==='accepted')I.hidden=true;dp=null}else $('iosDlg').showModal()};
+ $('iosOk').onclick=()=>$('iosDlg').close();
+ $('instX').onclick=()=>{I.hidden=true;try{localStorage.setItem('streak-inst-x','1')}catch(e){}}}
 render();tell();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
