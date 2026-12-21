@@ -77,5 +77,14 @@ Deno.serve(async (req) => {
     for (const s of subs) if (await send(s.id, s.sub, msg)) n++;
     return json({ sent: n });
   }
+  if (body.type === "chat" && Array.isArray(body.to)) {
+    const ids = body.to.filter((x: unknown) => typeof x === "string" && /^[0-9a-f-]{36}$/.test(x)).slice(0, 50);
+    if (!ids.length) return json({ sent: 0 });
+    const msg = { title: `💬 ${String(body.from || "A friend").slice(0, 24)}`, body: String(body.text || "").slice(0, 120), tag: "chat", url: "#friends" };
+    const subs = await db(`push_subs?entry_id=in.(${ids.join(",")})&select=id,sub`);
+    let n = 0;
+    for (const s of subs) if (await send(s.id, s.sub, msg)) n++;
+    return json({ sent: n });
+  }
   return json({ error: "unknown" }, 400);
 });
